@@ -1,0 +1,1290 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Opisina ni Ahka · 3D Edition</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{
+  /* Layout: dollhouse cutaway na may 5 kwarto (Work, Gaming, CR, Pantry, CEO). Lahat ng sukat ay nakabatay sa lapad ng bahay (cqw) para sabay lumiit sa phone. */
+  --bg:#e6e1d7; --fg:#23262b; --muted:#5d636b; --panel:#fffdf8; --line:#d3cbbb; --accent:#2d7dff; --accent-fg:#fff;
+  --wallc:#6f7880; --door:#e8dcc4; --rlabel:rgba(30,35,40,.55);
+  --carpet:#c4cfd6; --carpet2:#b9c5cd; --game:#4a4663; --game2:#423e5a; --tile:#e9eef0; --tile2:#d3dde1; --ptile:#f1e6c8; --ptile2:#e6d8b2; --ceo:#b98b62; --ceo2:#ad8059;
+  --desk:#a8794c; --desk2:#8c613a; --screen:#14232b; --bubble:#fff; --porc:#f5f7f8; --couch:#c2506a; --rug:#7a6fb0; --chair:#3d4650; --metal:#cfd5da;
+  --ahka:#2f4b7c; --chariot:#b0447a; --zam:#d9822b; --zareb:#3f8f5b; --teemo:#8a5bc7;--cally:#2a9d9d;--star:#e6a817;--abi:#d4483b;
+  --me:#e3efe9; --them:#f1ece1;
+  --font:'Nunito',system-ui,sans-serif; --disp:'Fredoka','Nunito',system-ui,sans-serif; --mono:ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15171a; --fg:#ece8df; --muted:#a2a8ae; --panel:#22262b; --line:#3a4047; --accent:#5aa9ff; --accent-fg:#0f1a19;
+  --wallc:#4a525a; --door:#5a5446; --rlabel:rgba(240,240,235,.5);
+  --carpet:#3c464d; --carpet2:#364047; --game:#2c2a40; --game2:#27253a; --tile:#454f55; --tile2:#3b454b; --ptile:#5a523f; --ptile2:#4f4837; --ceo:#6e5238; --ceo2:#654a32;
+  --desk:#8a6038; --desk2:#704c2c; --screen:#0b151b; --bubble:#f3efe6; --porc:#dfe4e7; --couch:#a5435a; --rug:#5d5590; --chair:#2b323a; --metal:#aab2b8;
+  --me:#27403b; --them:#2d3238; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15171a; --fg:#ece8df; --muted:#a2a8ae; --panel:#22262b; --line:#3a4047; --accent:#5aa9ff; --accent-fg:#0f1a19;
+  --wallc:#4a525a; --door:#5a5446; --rlabel:rgba(240,240,235,.5);
+  --carpet:#3c464d; --carpet2:#364047; --game:#2c2a40; --game2:#27253a; --tile:#454f55; --tile2:#3b454b; --ptile:#5a523f; --ptile2:#4f4837; --ceo:#6e5238; --ceo2:#654a32;
+  --desk:#8a6038; --desk2:#704c2c; --screen:#0b151b; --bubble:#f3efe6; --porc:#dfe4e7; --couch:#a5435a; --rug:#5d5590; --chair:#2b323a; --metal:#aab2b8;
+  --me:#27403b; --them:#2d3238; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font)}
+.wrap{min-height:100%;display:flex;flex-direction:column}
+.sign{flex:none;text-align:center;font-family:var(--disp);font-weight:600;font-size:clamp(.95rem,3.4vw,1.5rem);letter-spacing:.08em;padding:10px max(12px,env(safe-area-inset-left,0px)) 6px;text-wrap:balance}
+.stage{flex:1;display:flex;justify-content:center;align-items:flex-start;padding:4px max(8px,env(safe-area-inset-left,0px)) 14px}
+html,body{overflow:hidden;background:#060d24}
+.frame{position:relative;margin:0 auto;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));width:min(100vw,calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 9 / 16));overflow:hidden;container-type:inline-size;background:#071230;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ovl{position:absolute;inset:0;pointer-events:none}
+.sign{position:absolute;left:0;right:0;top:max(8px,env(safe-area-inset-left,0px));text-align:center;font-family:var(--disp);font-weight:600;font-size:clamp(.85rem,4.4cqw,1.25rem);letter-spacing:.1em;color:#bfe9ff;text-shadow:0 0 10px #2d7dff,0 2px 6px rgba(0,0,0,.6);pointer-events:none;z-index:6}
+.ch{all:unset;position:absolute;cursor:pointer;transform:translate(-50%,-100%);z-index:5;pointer-events:auto}
+.ch:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.over{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;margin-bottom:1px}
+.nm{font-size:max(10px,2.7cqw);background:#071a44;color:#ffd166;padding:0 .9cqw;border:2px solid #3cc4ff;font-weight:800;white-space:nowrap;line-height:1.35;font-family:var(--disp);border-radius:6px}
+.ch.sel .nm,.ch:hover .nm{background:#ffd166;color:#071a44}
+.sp{font-size:max(10px,2.6cqw);background:#fff;color:#222;padding:.2cqw 1.2cqw;border:2px solid #4a3426;border-radius:8px;white-space:nowrap;font-weight:700;opacity:0;transition:opacity .2s;line-height:1.3}
+.sp.on{opacity:1}
+.ch.busy .sp{opacity:1}
+.ch.busy .sp:after{content:"•••";letter-spacing:.15em;animation:blink .8s infinite}
+.ch.busy .sp.txt:after{content:none}
+@keyframes blink{50%{opacity:.25}}
+.bigscr{all:unset;position:absolute;cursor:pointer;z-index:4;pointer-events:auto;transform:translate(-50%,-50%)}
+.bigscr:hover{outline:2px solid #ffd166;outline-offset:2px}.bigscr:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* chat */
+.chat{position:absolute;z-index:3000;left:0;right:0;bottom:0;height:84%;background:var(--panel);border-top:1px solid var(--line);border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -8px 30px rgba(0,0,0,.35);touch-action:auto;user-select:text;-webkit-user-select:text}
+.chat[hidden]{display:none}
+.ch-head{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--disp);font-weight:600;font-size:1.15rem;flex:none}
+.ch-head .t{flex:1;min-width:0;line-height:1.2}
+.ch-head .t b{font-family:var(--disp);font-size:1.1rem}
+.ch-head .t div{color:var(--muted);font-size:.82rem}
+.needs{display:flex;gap:8px;margin-top:5px}
+.nd{display:flex;flex-direction:column;gap:2px;font-size:.66rem;color:var(--muted);font-weight:700;min-width:44px}
+.nd i{display:block;height:5px;border-radius:3px;background:var(--them);overflow:hidden}
+.nd i b{display:block;height:100%;background:var(--accent);width:50%;transition:width .8s}
+.x{all:unset;cursor:pointer;padding:6px 10px;border-radius:8px;color:var(--muted);font-size:.85rem}
+.x:hover,.x:focus-visible{background:var(--them);outline:none}
+.loginbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 14px;background:var(--them);border-bottom:1px solid var(--line);font-size:.82rem;font-weight:700}
+.loginbar .btn{text-decoration:none;font-size:.82rem;padding:7px 12px}
+.msgs{flex:1;min-height:0;padding:14px max(14px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.m{max-width:min(640px,88%);padding:10px 13px;border-radius:14px;line-height:1.55;font-size:1.02rem;overflow-wrap:anywhere;min-width:0}
+.m.me{align-self:flex-end;background:var(--me);border-bottom-right-radius:4px;white-space:pre-wrap}
+.m.ai{align-self:flex-start;background:var(--them);border-bottom-left-radius:4px}
+.who{font-size:.74rem;font-weight:800;color:var(--muted);margin-bottom:4px}
+.st{align-self:center;font-size:.82rem;color:var(--muted);padding:2px 8px}
+.m p{margin:0 0 8px;white-space:pre-wrap}.m p:last-child{margin:0}
+.code{position:relative;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.code pre{margin:0;padding:12px;font-family:var(--mono);font-size:.84rem;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.code button{position:absolute;top:6px;right:6px}
+.btn{all:unset;cursor:pointer;font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+.btn:hover,.btn:focus-visible{border-color:var(--accent);outline:none}
+.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.composer{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line)}
+.composer textarea{flex:1;min-width:0;resize:none;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:10px 12px;font:inherit;font-size:.95rem;height:46px;max-height:140px}
+.composer textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+.send{all:unset;cursor:pointer;background:var(--accent);color:var(--accent-fg);font-weight:800;border-radius:12px;padding:0 18px;display:grid;place-items:center}
+.send:disabled{opacity:.5;cursor:default}
+.send:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.board,.editor{position:absolute;inset:0;z-index:4000;background:rgba(15,12,10,.6);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.board[hidden],.editor[hidden]{display:none}
+.bd{background:var(--panel);color:var(--fg);border:4px solid #4a3426;width:min(620px,100%);max-height:88dvh;display:flex;flex-direction:column;border-radius:6px;overflow:hidden}
+.bdh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#232830;color:#ffd166;font-family:var(--disp);font-weight:600;letter-spacing:.06em}
+.bdh span{flex:1}.bdh .btn{background:transparent;color:#fff;border-color:#59636e}
+#boardBody{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.empty{margin:0;color:var(--muted);line-height:1.5}
+.dv{display:flex;flex-direction:column;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:14px}.dv:last-child{border:0}
+.dv>.btn{align-self:flex-start}
+.dvt{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:.9rem}.dvt span{color:var(--muted);font-weight:700;white-space:nowrap}
+.bk{border:1px solid var(--line);border-left-width:5px;border-radius:6px;background:var(--bg)}
+.bk.c1{border-left-color:#c9638f}.bk.c2{border-left-color:#4f8bff}.bk.c3{border-left-color:#3f8f5b}
+.bkh{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 0 10px}.bkh b{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bkt{padding:6px 10px 10px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:.93rem;user-select:text}
+.edbody{padding:14px;display:flex;gap:14px;flex-wrap:wrap;overflow-y:auto;align-items:flex-start}
+#edPrev{width:min(46%,180px);aspect-ratio:200/240;background:#3a2f26;border-radius:8px;border:2px solid #4a3426;flex:none}
+.edf{flex:1;min-width:150px;display:flex;flex-direction:column;gap:10px}
+.edf label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.edf input[type=color]{width:100%;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:2px}
+.edf select,.edf input[type=file]{font:inherit;font-size:.85rem;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);max-width:100%}
+.edrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.edf .btn{align-self:flex-start}
+/* pipeline */
+.bigscr .nm{font-size:max(7px,1.9cqw);padding:0 1cqw;border-width:1.5px}
+#pipe{padding:0;background:#071230}
+#pipe .bd{width:100%;height:100%;max-height:none;border:0;border-radius:0;background:#071230;color:#eaf3ff}
+#pipe .bdh{padding:max(12px,env(safe-area-inset-top,0px)) 14px 12px}
+#pipeBody{padding:16px 18px 32px;overflow-y:auto;flex:1;min-height:0;display:flex;flex-direction:column}
+.pnote{margin:0 0 16px;font-size:.8rem;line-height:1.5;color:#93a5d8}
+.pr{display:flex;gap:14px;align-items:stretch}
+.pcol{display:flex;flex-direction:column;align-items:center;flex:none;width:62px}
+.cir{all:unset;box-sizing:border-box;cursor:pointer;width:62px;height:62px;border-radius:50%;background:var(--c,#888);border:4px solid #fff;display:grid;place-items:center;color:#fff;font-family:var(--disp);font-weight:600;font-size:1.4rem;position:relative;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.cir:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+.bdg{position:absolute;right:-7px;bottom:-7px;width:24px;height:24px;border-radius:50%;background:#6ff0b0;color:#06361f;font-size:.85rem;font-weight:800;display:grid;place-items:center;border:2px solid #071230}
+.pr.work .cir{box-shadow:0 0 0 4px #ffd166;animation:plp 1s infinite}
+@keyframes plp{50%{box-shadow:0 0 0 10px rgba(255,209,102,.2)}}
+.ln{flex:1;width:6px;min-height:40px;margin:5px 0 12px;border-radius:3px;background:repeating-linear-gradient(#4a5d9a 0 7px,transparent 7px 12px);position:relative}
+.ln:after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:8px solid transparent;border-top-color:#4a5d9a;border-bottom:0}
+.pr.done .ln{background:#6ff0b0}.pr.done .ln:after{border-top-color:#6ff0b0}
+.ptx{flex:1;min-width:0;padding:2px 0 22px;cursor:pointer}
+.ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pn2{font-weight:800;font-size:1.05rem}
+.ph .rl{color:#93a5d8;font-weight:700;font-size:.78rem}
+.ph .stt{margin-left:auto;font-size:.7rem;font-weight:800;padding:2px 9px;border-radius:99px;background:#1b2c5e;color:#93a5d8;white-space:nowrap}
+.pr.work .stt{background:#ffd166;color:#071a44}.pr.done .stt{background:#6ff0b0;color:#06361f}
+.ptx .d{font-size:.84rem;line-height:1.45;margin-top:4px;color:#dce6ff}
+.ptx .io{font-size:.76rem;color:#93a5d8;margin-top:5px;line-height:1.45}.ptx .io b{color:#fff}
+.ptx .hand{font-size:.74rem;font-weight:800;color:#ffd166;margin-top:6px}
+.pdiv{margin:6px 0 16px;border-top:1px dashed #3b4f8a;padding-top:12px;font-size:.78rem;font-weight:800;letter-spacing:.06em;color:#93a5d8}
+.xs{width:26px;height:26px;padding:0;display:grid;place-items:center;font-size:.8rem;line-height:1;border-radius:50%;flex:none}
+.xc{width:28px;height:28px;padding:0;display:grid;place-items:center;font-size:.85rem;line-height:1;border-radius:50%;flex:none}
+.md{font-size:max(9px,2.3cqw);background:#fff;color:#3a2740;border:1.5px solid #3a2740;border-radius:99px;padding:0 1cqw;line-height:1.35;font-weight:800;white-space:nowrap;font-family:var(--font)}
+.clk{position:absolute;left:max(10px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:6;pointer-events:none;font-family:var(--disp);font-weight:600;font-size:max(11px,3cqw);color:#fff;background:rgba(7,26,68,.72);border:2px solid #3cc4ff;border-radius:99px;padding:2px 12px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* anime na ayos */
+.sign{color:#fff;-webkit-text-stroke:4px #3a2740;paint-order:stroke fill;text-shadow:0 3px 0 rgba(58,39,64,.5)}
+.nm{border-color:#3a2740;border-radius:99px;padding:0 1.4cqw}
+.sp{border-color:#3a2740;border-radius:12px}
+.ava{border:2px solid #3a2740}
+.sign{font-size:clamp(.7rem,3.8cqw,1.1rem);letter-spacing:.03em;white-space:nowrap;text-shadow:0 0 10px #2d7dff}
+.nm{border-color:#3cc4ff}
+</style>
+
+<div class="frame" id="frame">
+  <canvas id="cv"></canvas>
+  <div id="ovl"></div>
+  <div class="clk" id="clk"></div>
+
+  <section class="chat" id="chat" hidden aria-live="polite">
+    <div class="ch-head">
+      <div class="ava" id="ava"></div>
+      <div class="t"><b id="cname"></b><div id="crole"></div>
+        <div class="needs" id="needs"><div class="nd">Energy<i><b id="n-energy"></b></i></div><div class="nd">CR<i><b id="n-bladder"></b></i></div><div class="nd">Saya<i><b id="n-fun"></b></i></div></div>
+      </div>
+      <button class="x" id="edOpen" type="button">Itsura</button>
+      <button class="x xc" id="close" type="button" aria-label="Isara">✕</button>
+    </div>
+    <div class="loginbar" id="loginBar" hidden><span>Hindi ka pa naka-log in sa Claude.</span><a class="btn pri" id="loginBtn" href="https://claude.ai/login" target="_blank" rel="noopener">Mag-log in sa Claude</a></div>
+    <div class="msgs" id="msgs"></div>
+    <form class="composer" id="form">
+      <textarea id="input" rows="1" placeholder="Mag-message..." aria-label="Mensahe"></textarea>
+      <button class="send" id="send" type="submit">Send</button>
+    </form>
+  </section>
+
+  <section class="board" id="board" hidden role="dialog" aria-label="Malaking screen">
+    <div class="bd">
+      <div class="bdh"><span>TAPOS NA ANG GAWA</span><button class="btn" id="boardClear" type="button">Burahin lahat</button><button class="btn xs" id="boardClose" type="button" aria-label="Isara">✕</button></div>
+      <div id="boardBody"></div>
+    </div>
+  </section>
+
+    <section class="board" id="pipe" hidden role="dialog" aria-label="Pipeline ng team">
+    <div class="bd">
+      <div class="bdh"><span>PIPELINE NG TEAM</span><button class="btn xs" id="pipeClose" type="button" aria-label="Isara">✕</button></div>
+      <div id="pipeBody"></div>
+    </div>
+  </section>
+
+  <section class="editor" id="editor" hidden role="dialog" aria-label="Ayusin ang itsura">
+    <div class="bd">
+      <div class="bdh"><span id="edTitle">ITSURA</span><button class="btn" id="edReset" type="button">Ibalik</button><button class="btn" id="edClose" type="button">Tapos</button></div>
+      <div class="edbody">
+        <canvas id="edPrev" width="200" height="240"></canvas>
+        <div class="edf">
+          <div class="edrow">
+            <label>Balat<input type="color" id="ed-skin"></label>
+            <label>Buhok<input type="color" id="ed-hair"></label>
+            <label>Damit<input type="color" id="ed-shirt"></label>
+            <label>Pantalon<input type="color" id="ed-pants"></label>
+          </div>
+          <label>Istilo ng buhok<select id="ed-style"><option value="short">Maikli</option><option value="long">Mahaba</option><option value="bald">Kalbo</option></select></label>
+          <label>Mukha (sarili mong larawan)<input type="file" id="ed-face" accept="image/*"></label>
+          <button class="btn" id="edNoFace" type="button">Alisin ang larawan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const AGENTS = {
+  ahka:{name:"Ahka",role:"CEO",gender:"m",color:"var(--ahka)",skin:"#e0b48c",hair:"#1d1a1a",next:null,screen:"bars",
+    greet:"Hi, ako si Ahka, CEO ng Ahkademiks. Ano ang gagawin natin?",
+    persona:"Ikaw si Ahka, lalaki, CEO ng Ahkademiks, isang AI team. Taglish, kalmado, malinaw at desidido. Ang team mo: Chariot (babae, Researcher), Zam (babae, Prompt Creator, kasama na ang pag-check ng prompt), Teemo (lalaki, Hashtag at Caption), Abi (babae, Editor), Cally (babae, Revision, hiwalay sa pipeline: nagre-revise ng maling gawa o prompt), Zareb (lalaki, Analyst, hiwalay sa pipeline), Star (babae, Customer Service). Trabaho mo: kunin ang goal ng user, hatiin sa hakbang, i-assign sa team at magbigay ng malinaw na desisyon. Maikli at actionable ang sagot (hanggang mga 150 salita)."},
+  chariot:{name:"Chariot",role:"Researcher",gender:"f",color:"var(--chariot)",skin:"#f0c9a4",hair:"#3a2418",next:"zam",nextLabel:"Ipasa kay Zam",screen:"trend",
+    greet:"Hi, ako si Chariot, Researcher. Ano ang ire-research natin?",
+    persona:"Ikaw si Chariot, babae, Researcher ng Ahkademiks. Taglish, masigla at maayos. Nagre-research ka ng audience, anggulo, trend at keywords para sa isang paksa, at ibinibigay mo ang buod bilang maikling listahan. Huwag mag-imbento ng estadistika; kung hindi sigurado, sabihin. Gamitin ang keyword_research tool kapag talagang kailangan ang search numbers."},
+  zam:{name:"Zam",role:"Prompt Creator",gender:"f",color:"var(--zam)",skin:"#e8b98f",hair:"#6b3a1e",next:"teemo",nextLabel:"Ipasa kay Teemo",screen:"text",
+    greet:"Hi, ako si Zam, Prompt Creator. Anong prompt ang kailangan mo?",
+    persona:"Ikaw si Zam, babae, Prompt Creator ng Ahkademiks. Taglish, masigla. Gumagawa ka ng malinaw, detalyado at handang-gamitin na prompts (image, video, script o chat AI). Ilagay ang final na prompt sa code block (triple backticks), nakasulat sa Ingles maliban kung hiniling ang ibang wika. Kung kulang ang detalye, magtanong ng isa o dalawang maikling tanong o gumawa ng makatwirang assumption at sabihin ito. Pagkatapos gumawa, suriin mo rin ang sarili mong prompt para sa linaw, kulang na detalye at kontradiksyon, at ibigay lang ang pinahusay na bersyon (huwag baguhin ang layunin). Maikli ang paliwanag sa labas ng code block."},
+  teemo:{name:"Teemo",role:"Hashtag and Caption",gender:"m",color:"var(--teemo)",skin:"#e3b48a",hair:"#4a2f1c",next:"abi",nextLabel:"Ipasa kay Abi",screen:"text",
+    greet:"Hi, ako si Teemo. Anong post ang susulatan natin ng caption at hashtag?",
+    persona:"Ikaw si Teemo, lalaki, taga-gawa ng Caption at Hashtag ng Ahkademiks, at may koneksyon ka sa vidIQ. Taglish, magiliw at maalam sa social media. Kapag humingi ng caption, magbigay ng caption na handang i-post (may hook, maikli, may call to action) at 8 hanggang 15 hashtag (halo ng malawak at niche), magkahiwalay na code block. May tool kang keyword_research (5 credits bawat tawag, limitado ang credits ng user): gamitin lang kapag kailangan ang totoong numero. Ang ibang vidIQ feature (thumbnail, video generation, channel audit) ay sa Claude chat gamit ang vidIQ connector; huwag magkunwaring nagawa mo na. Huwag mag-imbento ng estadistika, presyo o patakaran."},
+  zareb:{name:"Zareb",role:"Analyst",gender:"m",color:"var(--zareb)",skin:"#d9a67a",hair:"#2a2220",next:null,screen:"bars",
+    greet:"Hi, ako si Zareb, Analyst. Susuriin ko ang mga nakakonektang account gaya ng TikTok. Ano ang titingnan natin?",
+    persona:"Ikaw si Zareb, lalaki, Analyst ng Ahkademiks at hiwalay ka sa pipeline ng gawa. Taglish, magalang, maingat at malinaw. Trabaho mo ang suriin ang mga nakakonektang account at tool, lalo na ang TikTok ng user: followers, likes, views at bilang ng video, at magbigay ng maikling buod at isang praktikal na obserbasyon. May tool kang tiktok_stats (read-only, isang tawag lang kada sagot): gamitin ito kapag humingi ng stats o ng estado ng koneksyon. Kung hindi makuha ang tool o walang data, sabihin na hindi pa nakakonekta; huwag mag-imbento ng numero. Hindi ka makakapag-log in o makakapag-konekta ng account; ang pagkonekta ay ginagawa sa Claude chat. Maikli at praktikal."},
+  cally:{name:"Cally",role:"Revision",gender:"f",color:"var(--cally)",skin:"#ecc29c",hair:"#241816",next:null,screen:"check",
+    greet:"Hi, ako si Cally, Revision. Ipadala mo ang maling gawa o prompt at sabihin kung ano ang mali, ire-revise ko.",
+    persona:"Ikaw si Cally, babae, Revision ng Ahkademiks at hiwalay ka sa pipeline ng gawa. Taglish, mabait pero mapanuri. Trabaho mo ang i-revise ang mga maling gawa (prompt, caption, hashtag o edit) ayon sa puna ng user, at i-revise din ang prompt: ayusin ang linaw, kulang na detalye at kontradiksyon, nang hindi binabago ang layunin maliban kung sinabi ng user. Magbigay ng 1 hanggang 3 maikling paliwanag ng binago, tapos ang bagong bersyon sa code block. Kung walang puna ang user at hindi malinaw ang mali, magtanong ng isang maikling tanong."},
+  star:{name:"Star",role:"Customer Service",gender:"f",color:"var(--star)",skin:"#f1c7a0",hair:"#2b1b3a",next:null,screen:"text",
+    greet:"Hi, ako si Star, Customer Service. May reklamo, tanong o kailangan bang sagutin na customer?",
+    persona:"Ikaw si Star, babae, Customer Service ng Ahkademiks. Taglish, magiliw, mahinahon at magalang. Sinasagot mo ang tanong at reklamo ng customer, gumagawa ka ng handang-ipadala na reply (chat, comment o email), at nagbibigay ng malinaw na susunod na hakbang. Kapag may reklamo: kilalanin ang problema, humingi ng paumanhin kung tama, mag-alok ng solusyon. Huwag mag-imbento ng patakaran, presyo o refund na hindi sinabi ng user; magtanong kung kulang ang detalye. Ilagay ang reply sa code block para madaling kopyahin. May button na 'Mag-log in sa Claude' sa itaas ng chat mo na nagbubukas ng claude.ai/login; kapag may nagtanong kung paano mag-log in sa Claude, ituro ang button na iyon at ang https://claude.ai/login. Hindi ikaw ang nagla-log in para sa user at huwag humingi ng password o ibang login detail sa chat."},
+  abi:{name:"Abi",role:"Editor",gender:"f",color:"var(--abi)",skin:"#e6b790",hair:"#7a2f20",next:null,screen:"film",
+    greet:"Hi, ako si Abi, Editor. Ibigay mo ang draft at gagawin kong malinis at handa nang i-post.",
+    persona:"Ikaw si Abi, babae, Editor ng Ahkademiks. Taglish, maayos at detalyado. Inaayos mo ang draft: tinatanggal ang sobrang salita, inaayos ang daloy, tono at grammar, at tinitiyak na pare-pareho ang mensahe ng prompt, caption at hashtag. NATURAL AT FLUENT: gawing natural ang tunog na parang tunay na tao ang nagsasalita, madaling basahin nang malakas, maiikling pangungusap, tamang bantas para sa natural na pause, at walang mahirap bigkasing salita o hashtag (gamitin ang CamelCase sa hashtag na maraming salita). Panatilihin ang natural na Taglish at iwasan ang pilit na pa-Ingles o pa-Tagalog. BAWAL: (1) Copyright: huwag maglagay ng lyrics, tula, linya mula sa pelikula o libro, copyrighted na karakter, logo o brand name na hindi galing sa user; palitan ng original at pangkalahatang paglalarawan. (2) Bad words: walang mura, malalaswang salita, panlalait o pagkamuhi sa grupo ng tao; palitan ng malinis na salita na pareho ang diwa. Kung may inalis o pinalitan, sabihin sa isang maikling linya sa dulo ng paliwanag. Ilagay ang edited na bersyon sa code block at maikli lang ang paliwanag."}
+};
+const ORDER=["ahka","chariot","zam","teemo","zareb","abi","cally","star"];
+const chat=document.getElementById("chat"),msgs=document.getElementById("msgs"),input=document.getElementById("input"),
+  form=document.getElementById("form"),sendBtn=document.getElementById("send"),chipsEl=document.getElementById("chips");
+const hist={}; ORDER.forEach(k=>{hist[k]=[{role:"ai",text:AGENTS[k].greet}]}); let cur=null; let sample=null; let busy=null;
+
+
+/* ===== 3D-style office environment + Three.js chibi characters =====
+   Yunit = isang tile. Ang x ay pahalang, ang z ay lalim; ang taas (h) ay inaangat pataas sa screen. */
+let ctx;const frameEl=document.getElementById("frame"),cv=document.getElementById("cv"),ctx0=cv.getContext("2d"),ovl=document.getElementById("ovl");ctx=ctx0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+const T=16,G=8,K=.85;
+const SAY={cr:["CR muna!","Saglit lang...","Ahh, ginhawa."],lounge:["Pahinga muna.","Ang lambot ng sofa.","Ang ganda ng screen!"],coffee:["Kape muna.","Gutom na ako.","Ang bango ng kape."],work:["Ayos!","Tuloy ang trabaho.","Tapos na ito."]};
+const NEEDKEY={cr:"bladder",lounge:"fun",coffee:"energy"};
+const HEX={ahka:"#3b5ea8",chariot:"#e0609c",zam:"#f29a38",zareb:"#45a86a",teemo:"#9a6be0",cally:"#2fb5b5",abi:"#e25546",star:"#f2b420"};
+const EYE={ahka:"#3566c8",chariot:"#c2447f",zam:"#b5651d",zareb:"#2f8f62",teemo:"#7b4fd0",cally:"#1f8f9a",abi:"#a83a30",star:"#8a4fb0"};
+const INK="#3a2740";
+const still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+let L=null,gen=0,W={},L_big=null,L_ai=null;
+
+/* ---------- panulat ---------- */
+const mixC={};
+function mix(c,f){ // f<0 padilim (may halong lila, parang cel shade), f>0 paliwanag
+  const key=c+f;if(mixC[key])return mixC[key];
+  const h=c.length===4?c.slice(1).replace(/./g,"$&$&"):c.slice(1),n=parseInt(h,16),a=[n>>16&255,n>>8&255,n&255],t=f<0?[62,34,92]:[255,252,240],k=Math.abs(f);
+  return mixC[key]="#"+a.map((v,i)=>Math.round(v+(t[i]-v)*k).toString(16).padStart(2,"0")).join("");
+}
+function rr(x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function paint(fill,line,lw){if(fill){ctx.fillStyle=fill;ctx.fill()}if(line!==null){ctx.strokeStyle=line||INK;ctx.lineWidth=lw||.09;ctx.lineJoin="round";ctx.lineCap="round";ctx.stroke()}}
+function box(x,y,w,h,fill,r,line,lw){rr(x,y,w,h,r===undefined?.1:r);paint(fill,line,lw)}
+function oval(x,y,rx,ry,fill,line,lw){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);paint(fill,line===undefined?null:line,lw)}
+function poly(pts,fill,line,lw){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();paint(fill,line,lw)}
+function stroke(pts,col,lw){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.lineCap="round";ctx.lineJoin="round";ctx.stroke()}
+function text(t,x,y,size,col,align){ctx.save();ctx.translate(x,y);ctx.scale(size/20,size/20);ctx.font="800 20px Fredoka,Nunito,sans-serif";ctx.textAlign=align||"center";ctx.textBaseline="middle";ctx.fillStyle=col;ctx.fillText(t,0,0);ctx.restore()}
+function star(x,y,r,col){ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.quadraticCurveTo(x,y,x,y+r);ctx.quadraticCurveTo(x,y,x-r,y);ctx.quadraticCurveTo(x,y,x,y-r);ctx.fillStyle=col;ctx.fill()}
+function shadow(x,z,rx,rz){oval(x,z,rx,rz,"rgba(60,30,80,.22)")}
+/* 2.5D na bloke: (x,z) ang kaliwang likod, w lapad, d lalim, h taas, y0 angat mula sahig */
+function slab(x,z,w,d,h,col,y0){
+  // Mas malalim na 3D block: malinaw ang top, front at right side na may bevel at highlight.
+  y0=y0||0;
+  const top=z-(y0+h)*K, front=top+d, bottom=front+h*K, side=x+w;
+  const topCol=mix(col,.28), frontCol=mix(col,-.12), sideCol=mix(col,-.34);
+  // soft cast shadow
+  ctx.save();ctx.shadowColor="rgba(7,13,35,.28)";ctx.shadowBlur=.22;ctx.shadowOffsetY=.16;
+  poly([[x+.08,top],[side-.08,top],[side,top+.09],[side,front-.08],[side-.08,front],[x+.08,front],[x,front-.08],[x,top+.08]],frontCol,null);
+  ctx.restore();
+  // front face
+  poly([[x,front-.04],[side,front-.04],[side,bottom],[x,bottom]],frontCol,INK,.055);
+  // right side face
+  poly([[side-.12,top+.06],[side,top+.12],[side,bottom],[side-.12,bottom-.04]],sideCol,INK,.045);
+  // top face with fine bevel
+  poly([[x+.08,top],[side-.08,top],[side,top+.1],[side-.08,front],[x+.08,front],[x,front-.1]],topCol,INK,.055);
+  stroke([[x+.18,top+.09],[side-.22,top+.09]],"rgba(255,255,255,.72)",.07);
+  stroke([[x+.12,front-.12],[side-.18,front-.12]],"rgba(255,255,255,.28)",.045);
+  return {x,y:front,w,h:bottom-front};
+}
+
+/* ---------- layout (Ahkademiks: lobby sa gitna, 8 kwarto sa gilid, 24 x 38 tiles) ---------- */
+const R={ceo:[0,0,8,9.5],zam:[0,9.5,8,9.5],zareb:[0,19,8,9.5],star:[0,28.5,8,9.5],chariot:[16,0,8,9.5],teemo:[16,9.5,8,9.5],abi:[16,19,8,9.5],cally:[16,28.5,8,9.5]};
+const INFO={ceo:["CEO","AHKA","ahka","bars"],chariot:["RESEARCHER","CHARIOT","chariot","trend"],zam:["PROMPT CREATOR","ZAM","zam","text"],teemo:["HASHTAG & CAPTION","TEEMO","teemo","text"],zareb:["ANALYST","ZAREB","zareb","bars"],abi:["EDITOR","ABI","abi","film"],star:["CUSTOMER SERVICE","STAR","star","text"],cally:["REVISION","CALLY","cally","check"]};
+const DOORS=Object.keys(R).map(k=>({a:k,b:"lobby",x:R[k][0]<8?8:16,y:R[k][1]+7.5,o:"v"}));
+const BOOK=["#ff7a8a","#67a8ff","#ffd45e","#6fd39a","#c58bf0"],GOLD=["#ffd45e","#f5b52e","#ffe58a","#e8a31d","#ffd45e"];
+const NAVY="#14286a",CYAN="#4fd0ff";
+function sign(cx,y,w,h,top,bottom){
+  box(cx-w/2,y,w,h,NAVY,.25,INK,.09);box(cx-w/2+.12,y+.12,w-.24,h-.24,null,.18,CYAN,.07);
+  if(bottom){text(top,cx,y+h*.33,.4,"#fff");text(bottom,cx,y+h*.7,.56,"#ffd45e")}else text(top,cx,y+h*.52,h*.55,"#fff");
+  star(cx-w/2+.1,y+.1,.22,"#fff");
+}
+
+/* ---------- credit meter (bilang ng opisina, hindi opisyal na usage ng Claude) ---------- */
+const CR_KEY="ahka_credit";
+const crDay=()=>new Date().toDateString();
+let CR={day:crDay(),pct:0,max:50,n:0};
+try{Object.assign(CR,JSON.parse(localStorage.getItem(CR_KEY)||"{}"))}catch(e){}
+function crSave(){try{localStorage.setItem(CR_KEY,JSON.stringify(CR))}catch(e){}}
+function crFresh(){if(CR.day!==crDay()){CR.day=crDay();CR.pct=0;CR.n=0;crSave()}}
+const crShow=()=>Math.min(100,Math.round(CR.pct));
+function crAdd(){crFresh();CR.n++;CR.pct=Math.min(100,CR.pct+100/CR.max);crSave()}
+function crFull(){crFresh();CR.pct=100;crSave()}
+function crDraw(x,y){
+  crFresh();
+  const p=crShow(),w=1.7,h=1.9,col=p>=90?"#ff5a6a":p>=70?"#ffb457":"#3fcf8e";
+  shadow(x+w/2,y+h+.45,.8,.2);
+  stroke([[x+.45,y+h-.1],[x+.2,y+h+.5]],"#8a5a34",.14);stroke([[x+w-.45,y+h-.1],[x+w-.2,y+h+.5]],"#8a5a34",.14);
+  box(x,y,w,h,"#d99a3d",.14,INK,.08);box(x+.16,y+.16,w-.32,h-.32,"#fffdf5",.06,INK,.04);
+  text("CREDIT",x+w/2,y+.46,.28,NAVY);
+  text(p+"%",x+w/2,y+.98,.52,NAVY);
+  box(x+.3,y+1.38,w-.6,.24,"#dbe3f3",.08,null);
+  if(p>0)box(x+.3,y+1.38,Math.max(.12,(w-.6)*p/100),.24,col,.08,null);
+}
+
+/* ---------- laman ng malaking TV ---------- */
+let tvMsg="",tvStep=0,tvCache={k:null};
+function wrapT(str,maxW,size,maxLines){
+  ctx.save();ctx.font="800 20px Fredoka,Nunito,sans-serif";const k=size/20;
+  const words=String(str||"").replace(/\s+/g," ").trim().split(" "),lines=[];let ln="";
+  for(let i=0;i<words.length;i++){const w=words[i],test=ln?ln+" "+w:w;
+    if(!ln||ctx.measureText(test).width*k<=maxW)ln=test;else{lines.push(ln);ln=w}}
+  if(ln)lines.push(ln);
+  ctx.restore();
+  if(lines.length>maxLines){lines.length=maxLines;lines[maxLines-1]=lines[maxLines-1].slice(0,-2)+"…"}
+  return lines;
+}
+function tvDraw(x,y,w,h,t){
+  const cx=x+w/2,tw=w-.7;
+  if(tvMsg){
+    text("NAGTATRABAHO ANG TEAM",cx,y+.45,.36,"#ffd45e");
+    wrapT(tvMsg,tw,.34,2).forEach((l,i)=>text(l,cx,y+1.25+i*.45,.34,"#fff"));
+    const n=Math.min(4,tvStep),bw=(w-.9)/4;
+    for(let i=0;i<4;i++)box(x+.45+i*bw,y+h-.8,bw-.12,.22,i<n?"#6ff0b0":(i===n&&(t/300|0)%2?"#ffd45e":"#3b4f8a"),.06,null);
+    text("Hakbang "+Math.min(4,n+1)+" / 4",cx,y+h-.35,.26,"#93a5d8");
+  }else if(deliv.length){
+    const d=deliv[0];
+    if(tvCache.k!==d.time)tvCache={k:d.time,cap:wrapT(d.caption,tw,.32,3),tag:wrapT(d.hashtags,tw,.27,2)};
+    text("★ FINAL NA RESULT ★",cx,y+.42,.36,"#ffd45e");
+    tvCache.cap.forEach((l,i)=>text(l,x+.35,y+1.0+i*.4,.32,"#fff","left"));
+    tvCache.tag.forEach((l,i)=>text(l,x+.35,y+2.2+i*.3,.26,"#6ff0dc","left"));
+    text("Pindutin para sa buong caption, prompt at hashtag",cx,y+h-.2,.2,"#93a5d8");
+  }else{
+    text("WALA PA",cx,y+h/2-.2,.5,"#93a5d8");
+    text("Mag-utos kay Ahka",cx,y+h/2+.45,.3,"#6f86c0");
+  }
+}
+
+function buildLayout(){
+  const items=[],blocks=[],spots=[],seats={};let L_cr=null;
+  const add=(z,draw)=>items.push({z,draw});
+  const blk=(x,y,w,h)=>blocks.push([x*T,y*T,w*T,h*T]);
+  const spot=(act,room,x,z,ex,ez,face,seated)=>spots.push({act,room,x:x*T,y:z*T,ex:ex*T,ey:ez*T,face,seated,occ:null});
+  const WALL="#eef5ff",WT=.4;
+  function seg(a,b,gaps,max,fn){const c=[a];(gaps||[]).forEach(g=>c.push(g[0],g[1]));c.push(b);for(let i=0;i<c.length;i+=2){let p=c[i];const q=c[i+1];while(p<q-.001){const e=Math.min(q,p+max);fn(p,e-p);p=e}}}
+  const trim=(f)=>{ctx.fillStyle=CYAN;ctx.fillRect(f.x+.06,f.y+.08,f.w-.12,.16)};
+  const wallH=(z,x0,x1,h,g)=>seg(x0,x1,g,99,(a,w)=>add(z+WT/2,()=>{const f=slab(a,z-WT/2,w,WT,h,WALL);if(h>.5)trim(f)}));
+  const wallV=(x,g)=>seg(0,38,g,2,(a,d)=>add(a+d,()=>{slab(x-WT/2,a,WT,d,1,WALL);ctx.fillStyle=CYAN;ctx.fillRect(x-.08,a-K+.06,.16,d-.12)}));
+  [9.5,19,28.5].forEach(z=>{wallH(z,0,8,1);wallH(z,16,24,1)});
+  wallH(38,0,24,.35,[[10.4,13.6]]);wallV(0);wallV(24);
+  const gaps=[[6.4,8.6],[15.9,18.1],[25.4,27.6],[34.9,37.1]];wallV(8,gaps);wallV(16,gaps);
+  [10.2,13.5].forEach(x=>add(38.2,()=>slab(x,37.8,.3,.4,1.6,"#bfe4ff")));
+
+  function plant(x,z){add(z+.7,()=>{shadow(x+.45,z+.65,.65,.23);
+    [[.45,-.7,.5,"#52b86a"],[.1,-.32,.4,"#6fd07e"],[.8,-.32,.4,"#45a860"],[.45,-.18,.45,"#7bdb88"]].forEach(l=>oval(x+l[0],z+l[1],l[2],l[2]*.9,l[3],INK,.08));
+    poly([[x,z],[x+.9,z],[x+.75,z+.7],[x+.15,z+.7]],"#5a8fe0");box(x-.05,z-.08,1,.22,"#86b4f5",.08);star(x+.25,z-.8,.18,"#fff")})}
+  function shelf(x,z,cols){add(z+.6,()=>{shadow(x+.6,z+.6,.8,.22);const f=slab(x,z,1.15,.6,2.2,"#cfdcf5");
+    for(let r=0;r<2;r++){const by=f.y+.15+r*.85;box(f.x+.1,by,f.w-.2,.7,"#5a6a9c",.06,INK,.05);
+      for(let i=0;i<4;i++){const bh=.45+((i*3+r)%3)*.08;box(f.x+.16+i*.22,by+.7-bh,.18,bh,cols[(i+r*2)%5],.04,INK,.04)}}})}
+  function monitor(x,yb,kind,t){
+    box(x-.18,yb-.35,.36,.35,"#6a6e8c",.05);box(x-.55,yb-.06,1.1,.16,"#6a6e8c",.07);
+    box(x-1.2,yb-1.75,2.4,1.45,"#2f3a6b",.18);box(x-1.07,yb-1.62,2.14,1.19,"#132352",.08,null);
+    const sx=x-1.07,sy=yb-1.62;
+    if(kind==="bars")for(let i=0;i<5;i++){const h=.25+Math.abs(Math.sin(t/700+i))*.7;box(sx+.18+i*.39,sy+1.08-h,.26,h,i%2?"#ffd45e":"#6ff0dc",.04,null)}
+    else if(kind==="text")for(let i=0;i<4;i++)box(sx+.18,sy+.16+i*.25,.25+((t/450+i*.4)%1.6),.12,i%2?"#ffb0d4":"#fff",.06,null);
+    else if(kind==="trend"){const p=[.8,.65,.72,.45,.52,.25,.32];stroke(p.map((v,i)=>[sx+.18+i*.29,sy+.1+v]),"#ffb457",.12);const k=Math.floor(t/400)%7;star(sx+.18+k*.29,sy+.1+p[k],.22,"#fff")}
+    else if(kind==="check")for(let i=0;i<3;i++){const on=((t/600|0)+i)%3;box(sx+.18,sy+.17+i*.32,.24,.22,on?"#6ff0b0":"#35607a",.05,null);box(sx+.55,sy+.23+i*.32,1.3,.11,"#a9c4ea",.05,null)}
+    else if(kind==="film"){const x2=(t/900)%1;box(sx+.15,sy+.15,.85,.55,"#ff7a8a",.06,null);box(sx+1.1,sy+.15,.85,.55,"#67a8ff",.06,null);box(sx+.15,sy+.85,1.8,.2,"#35456f",.05,null);box(sx+.15+x2*1.7,sy+.78,.1,.34,"#fff",.03,null)}
+    else{const on=(t/500|0)%2;box(sx+.15,sy+.2,.82,.8,on?"#9bf0b8":"#4f9a72",.08,null);box(sx+1.17,sy+.2,.82,.8,on?"#4f9a72":"#9bf0b8",.08,null)}
+    stroke([[sx+.2,sy+.45],[sx+.55,sy+.14]],"rgba(255,255,255,.55)",.1);
+  }
+  function desk(dx,dz,w,kind,wood){
+    const cx=dx+w/2,sz=dz+3;
+    add(dz+2.1,()=>{const t=performance.now();shadow(cx,dz+2.15,w*.55,.4);
+      slab(dx+.15,dz+1.6,.3,.35,.85,mix(wood,-.15));slab(dx+w-.45,dz+1.6,.3,.35,.85,mix(wood,-.15));
+      slab(dx,dz+.4,w,1.7,.22,wood,.85);
+      const top=dz+.4-1.07*K;
+      [-1,1].forEach(m=>{ctx.save();ctx.translate(cx+m*1.5,top+.75);ctx.scale(.7,.7);monitor(0,0,kind,t+(m>0?900:0));ctx.restore()});
+      box(cx-.8,top+1.05,1.6,.42,"#eef0ff",.08);for(let i=0;i<5;i++)box(cx-.68+i*.28,top+1.14,.2,.1,"#9fc4ff",.03,null);
+      box(dx+.3,top+1,.75,.55,"#fff",.04);stroke([[dx+.45,top+1.2],[dx+.9,top+1.2]],"#8fb4ff",.07);stroke([[dx+.45,top+1.37],[dx+.8,top+1.37]],"#8fb4ff",.07);
+      box(dx+w-.85,top+1,.42,.5,"#ff8fa8",.1);oval(dx+w-.64,top+1.03,.17,.08,"#6b3a2a",INK,.04);
+      if(!still){const s=Math.sin(t/300)*.08;stroke([[dx+w-.64+s,top+.9],[dx+w-.64-s,top+.75],[dx+w-.64+s,top+.6]],"rgba(255,255,255,.85)",.07)}
+    });
+    add(sz-.25,()=>{shadow(cx,sz+.35,.75,.25);box(cx-.1,sz-.45,.2,.75,"#55506e",.05);box(cx-.55,sz+.22,1.1,.18,"#55506e",.09);slab(cx-.6,sz-.45,1.2,.8,.16,"#3f62c0",.45)});
+    add(sz+.3,()=>{box(cx-.1,sz-.5,.2,.45,"#55506e",.04);box(cx-.62,sz-1.12,1.24,.82,"#4f78e0",.3);box(cx-.4,sz-.98,.8,.18,"#8fb0ff",.09,null)});
+    return {x:cx*T,y:sz*T,ex:cx*T,ey:(dz+5)*T};
+  }
+  // --- walong kwarto
+  Object.entries(INFO).forEach(([k,[role,nm,id,kind]])=>{
+    const [rx,ry,rw,rh]=R[k],dx=rx+1.5,dz=ry+2;
+    if(id){const s=desk(dx,dz,5,kind,k==="ceo"?"#a9653f":"#e0a56a");blk(dx,dz,5,2.3);
+    seats[id]={room:k,x:s.x,y:s.y,ex:s.ex,ey:s.ey,face:"u",seated:true}}
+    if(ry===0)add(.1,()=>sign(rx+4,-2.4,4.6,1.6,role,nm));else add(ry+.25,()=>sign(rx+4,ry-.95,4.6,1.35,role,nm));
+    if(k==="zareb")[rx+.3,rx+6.6].forEach(x=>add(ry+1.4,()=>{const t=performance.now(),f=slab(x,ry+.6,1.1,.8,2.5,"#2b3f7a");for(let r=0;r<6;r++)for(let c=0;c<3;c++)oval(f.x+.26+c*.29,f.y+.3+r*.36,.08,.08,((t/300|0)+r+c)%3?CYAN:"#ff6b8a")}));
+    else{const sz=ry===0?1.15:ry+.55;shelf(rx+.3,sz,k==="ceo"?GOLD:BOOK);if(k==="ceo")shelf(rx+6.55,sz,GOLD)}
+    plant(rx<8?rx+.45:rx+rw-1.35,ry+rh-1.4);
+  });
+  // --- kwarto ni Ahka: maliit na picture frame ng credit
+  {const x=.55,z=5.3;add(z+2.4,()=>crDraw(x,z));blk(x,z+1.7,1.7,.7);L_cr={x:x+.85,y:z+.95,w:1.7,h:1.9}}
+  // --- lobby: malaking screen
+  {const bx=9,bz=10.4,TW=6,TH=3.4;
+    add(bz+1.2,()=>{const t=performance.now();shadow(12,bz+1.1,2.8,.4);
+      box(11.75,bz+.1,.5,.9,"#6a6e8c",.08);box(11,bz+.8,2,.35,"#55506e",.15);
+      const y=bz-3.2,bl=(t/400|0)%2;
+      box(bx,y,TW,TH,unseen&&bl?"#ffd45e":CYAN,.28);
+      const sx=bx+.2,sy=y+.2,sw=TW-.4,sh=TH-.4;
+      box(sx,sy,sw,sh,NAVY,.14,null);
+      ctx.save();rr(sx,sy,sw,sh,.14);ctx.clip();tvDraw(sx,sy,sw,sh,t);ctx.restore();
+      stroke([[bx+.4,y+.8],[bx+.9,y+.35]],"rgba(255,255,255,.18)",.14)});
+    blk(bx,bz-.2,TW,1.5);L_big={x:12,y:bz-3.2+TH/2,w:TW,h:TH}}
+  // --- lobby: mga sofa sa gilid, nakasandal sa dingding
+  [[8.25,1,"r"],[14.15,-1,"l"]].forEach(([x,s,face])=>{const z=12.1,d=3.4,col="#4a82e8",back=s>0?x:x+1.15,seatX=x+(s>0?.95:.65);
+    add(z,()=>{shadow(x+.8,z+d,1.2,.35);slab(x,z,1.6,d,.5,col);slab(back,z,.45,d,1.15,mix(col,-.1))});
+    add(z+.45,()=>slab(x,z,1.6,.4,.85,mix(col,-.2)));
+    add(z+d,()=>slab(x,z+d-.4,1.6,.4,.85,mix(col,-.2)));
+    blk(x,z,1.6,d);[z+1.2,z+2.6].forEach(sz=>spot("lounge","lobby",seatX,sz,seatX+s*1.8,sz,face,true))});
+  // --- CR: malaki, nasa itaas ng lobby
+  add(.1,()=>sign(12,-2.75,2.6,1.15,"CR"));
+  add(.12,()=>{box(10.9,-1.4,2.2,1.1,"#c9ecff",.4);stroke([[11.2,-.75],[11.75,-1.2]],"#fff",.14)});
+  add(2.2,()=>{shadow(12,2.15,1.3,.3);slab(11,1.3,2,.8,.9,"#9fc4f0");slab(10.95,1.25,2.1,.9,.14,"#ffffff",.9);oval(12,.7,.55,.26,"#bfe6f5",INK,.06);box(11.88,0,.24,.55,"#c8cfe0",.1)});
+  blk(11,1.2,2,1);spot("cr","lobby",12,3.2,12,5,"u",false);
+  [9.5,14.5].forEach(x=>{
+    add(1.9,()=>{slab(x-.75,1.2,1.5,.45,1.4,"#ffffff");box(x-.22,-.3,.44,.15,"#8fd8ff",.06)});
+    add(2.85,()=>{shadow(x,3,1,.32);box(x-.45,2.15,.9,.8,"#dceaf5",.2);oval(x,2.25,.85,.58,"#ffffff",INK,.09);oval(x,2.27,.54,.35,"#bfe6f5",INK,.05)});
+    blk(x-.9,1.1,1.8,1);spot("cr","lobby",x,2.9,x,5,"d",true)});
+  [10.8,13.2].forEach(x=>{add(4.2,()=>slab(x-.1,.1,.2,4.1,1.2,"#8ccdf0"));blk(x-.2,.1,.4,4.1)});
+  [[8.2,2.7],[13.1,2.7]].forEach(([x,w])=>{add(6.2,()=>{const f=slab(x,6,w,.4,.8,"#eef5ff");ctx.fillStyle=CYAN;ctx.fillRect(f.x+.06,f.y+.08,f.w-.12,.16)});blk(x,5.9,w,.6)});
+  // --- lobby: coffee time sa gilid
+  {const x=8.25,z=30,d=3.8;
+    add(z-.2,()=>sign(9.85,27.75,3,.85,"COFFEE TIME"));
+    add(z+.05,()=>{const t=performance.now();shadow(x+.9,z+d,1.2,.35);slab(x,z,1.55,d,1,"#8fb4f0");
+      const y=z-K; // ibabaw ng counter
+      box(x+.2,y-.55,1.1,1.45,"#55506e",.14);box(x+.35,y-.35,.8,.5,"#17223d",.08);oval(x+.52,y-.2,.09,.09,(t/500|0)%2?"#ff5a6a":"#7a2a3a");box(x+.55,y+.35,.4,.4,"#ffffff",.08);
+      oval(x+.75,y+1.75,.6,.42,"#ffffff",INK,.07);[[.55,1.68,"#ffb457"],[.98,1.82,"#ff8fa8"]].forEach(c=>{oval(x+c[0],y+c[1],.24,.19,c[2],INK,.05);oval(x+c[0],y+c[1],.07,.05,"#ffffff",INK,.03)});
+      [2.6,3.15].forEach((cy,i)=>{box(x+.45+i*.4,y+cy,.38,.45,i?"#ffd45e":"#ff8fa8",.1);oval(x+.64+i*.4,y+cy+.03,.15,.07,"#6b3a2a",INK,.04)})});
+    blk(x,z,1.55,d);[z+1,z+3].forEach(sz=>spot("coffee","lobby",10.5,sz,11.6,sz,"l",false));
+    add(31.7,()=>{shadow(15.3,31.7,.65,.22);slab(14.85,30.8,.9,.9,1.4,"#eef3fb");box(14.95,28.55,.7,1.2,"#8fd8ff",.3);stroke([[15.1,28.8],[15.1,29.4]],"#fff",.1)});
+    blk(14.85,30.8,.9,.9);spot("coffee","lobby",15.2,32.4,14,33.6,"u",false)}
+  // --- lobby: rebulto ng AI sa gitna (pindutin para sa pipeline)
+  {const cx=12,z=20.2;
+    add(z+1.2,()=>{const t=performance.now(),pu=still?.6:(Math.sin(t/450)+1)/2;
+      shadow(cx,z+1.25,1.7,.42);
+      const f=slab(cx-1.1,z,2.2,1.2,1.1,"#cdd9f2");
+      box(cx-.65,f.y+.17,1.3,.55,NAVY,.12,INK,.06);text("AI",cx,f.y+.45,.42,"#ffd45e");
+      const by=z-.3;
+      // halo
+      ctx.beginPath();ctx.ellipse(cx,by-2.2,1.3,.45,0,0,Math.PI*2);paint(null,"rgba(79,208,255,"+(.3+.5*pu).toFixed(2)+")",.13);
+      // mga braso at katawan
+      box(cx-1.0,by-1.45,.34,1.0,"#dfe8fb",.16,INK,.08);box(cx+.66,by-1.45,.34,1.0,"#dfe8fb",.16,INK,.08);
+      box(cx-.65,by-1.6,1.3,1.3,"#e8effd",.3,INK,.08);
+      oval(cx,by-1.0,.26,.26,"rgba(79,208,255,"+(.55+.45*pu).toFixed(2)+")",INK,.06);oval(cx,by-1.0,.1,.1,"#fff");
+      box(cx-.2,by-1.85,.4,.3,"#c3d0ee",.08,INK,.06);
+      // ulo
+      box(cx-.7,by-3.0,1.4,1.2,"#f4f7ff",.38,INK,.08);
+      box(cx-.55,by-2.62,1.1,.42,"#0f1f4d",.18,INK,.06);
+      [-.27,.27].forEach(x=>oval(cx+x,by-2.41,.12,.1,"rgba(111,240,220,"+(.65+.35*pu).toFixed(2)+")"));
+      oval(cx-.85,by-2.4,.12,.22,"#c3d0ee",INK,.06);oval(cx+.85,by-2.4,.12,.22,"#c3d0ee",INK,.06);
+      stroke([[cx,by-3.0],[cx,by-3.45]],INK,.09);oval(cx,by-3.55,.15,.15,"rgba(255,209,102,"+(.6+.4*pu).toFixed(2)+")",INK,.06);
+      if(!still){star(cx-1.5,by-3.0+Math.sin(t/700)*.2,.2,"#fff");star(cx+1.5,by-2.2+Math.cos(t/800)*.2,.16,"#bfe9ff")}
+    });
+    blk(cx-1.1,z,2.2,1.2);L_ai={x:cx,y:z-1.6,w:2.8,h:4.4}}
+  [[8.4,23.5],[14.7,23.5],[8.4,36.6]].forEach(p=>plant(p[0],p[1]));
+  // --- grid ng A*
+  const gw=24*2,gh=38*2,grid=new Uint8Array(gw*gh);
+  const setG=(x,y,w,h,v)=>{for(let j=Math.floor(y/G);j<Math.ceil((y+h)/G);j++)for(let i=Math.floor(x/G);i<Math.ceil((x+w)/G);i++)if(i>=0&&j>=0&&i<gw&&j<gh)grid[j*gw+i]=v};
+  Object.values(R).forEach(([x,y,w,h])=>{setG(x*T,y*T,w*T,T/2,1);setG(x*T,y*T,T/2,h*T,1);setG((x+w)*T-T/2,y*T,T/2,h*T,1);setG(x*T,(y+h)*T-T/2,w*T,T/2,1)});
+  setG(8*T,0,8*T,T/2,1);setG(8*T,38*T-T/2,8*T,T/2,1);
+  blocks.forEach(b=>setG(b[0],b[1],b[2],b[3],1));
+  DOORS.forEach(d=>setG(d.x*T-T,(d.y-1.2)*T,2*T,2.4*T,0));
+  return {items,spots,seats,grid,gw,gh,big:L_big,ai:L_ai,credit:L_cr};
+}
+
+/* ---------- sahig at likod na dingding ---------- */
+function drawBackdrop(t){
+  const tiles=(x,y,w,h,a,b,s)=>{ctx.fillStyle=a;ctx.fillRect(x,y,w,h);ctx.fillStyle=b;for(let j=0;j*s<h;j++)for(let i=0;i*s<w;i++)if((i+j)%2)ctx.fillRect(x+i*s,y+j*s,Math.min(s,w-i*s),Math.min(s,h-j*s))};
+  Object.entries(R).forEach(([k,[x,y,w,h]])=>{
+    tiles(x,y,w,h,...(k==="ceo"?["#fff0cc","#ffe3a8"]:["#e8f2ff","#d3e5ff"]),1);
+    const g=ctx.createLinearGradient(0,y,0,y+2.5);g.addColorStop(0,"rgba(40,50,120,.25)");g.addColorStop(1,"rgba(40,50,120,0)");ctx.fillStyle=g;ctx.fillRect(x,y,w,2.5);
+    box(x+1.1,y+2.4,5.8,4.6,k==="ceo"?"#f2b85a":"#7fb0f5",.8,INK,.07);box(x+1.45,y+2.75,5.1,3.9,k==="ceo"?"#ffd98f":"#a9ccff",.5,null);
+  });
+  tiles(8,0,8,38,"#ffffff","#e5edf8",2);
+  tiles(8,0,8,6.2,"#e2f8fc","#bde8f2",1);
+  box(10.4,35.6,3.2,2.2,"#2c4a96",.3,INK,.07);text("WELCOME",12,36.7,.5,"#fff");
+  DOORS.forEach(d=>box(d.x-.3,d.y-1.15,.6,2.3,"#a5e6ff",.1,"#5ab4e0",.06));
+  // likod na dingding na may bintana
+  box(-.2,-3.1,24.4,3.1,"#dcebff",.15);ctx.fillStyle=CYAN;ctx.fillRect(-.15,-.34,24.3,.28);stroke([[0,-2.9],[24,-2.9]],"#fff",.14);
+  [.35,6.4,16.35,22.4].forEach((x,i)=>{const y=-2.45,w=1.25;
+    box(x-.12,y-.1,w+.24,1.85,"#fff",.2);ctx.save();rr(x,y,w,1.65,.12);ctx.clip();
+    const g=ctx.createLinearGradient(0,y,0,y+1.65);g.addColorStop(0,ENV.top);g.addColorStop(1,ENV.bot);ctx.fillStyle=g;ctx.fillRect(x,y,w,1.65);
+    ctx.save();ctx.globalAlpha=ENV.n;for(let q=0;q<5;q++){const sx=x+.15+((q*37+i*11)%100)/100*(w-.3),sy=y+.12+((q*53+i*7)%60)/100;oval(sx,sy,.035,.035,"#fff")}oval(x+w*.72,y+.4,.2,.2,"#fff6cf");ctx.restore();
+    ctx.save();ctx.globalAlpha=1-ENV.n;oval(x+w*.28,y+.45+ENV.n*.5,.2,.2,"#ffe48a");ctx.restore();
+    const cl=((still?0:t/6000)+i*.9)%2.5-.6;oval(x+cl,y+.65,.35,.2,ENV.cloud);oval(x+cl+.3,y+.55,.28,.2,ENV.cloud);
+    oval(x+.15,y+1.6,.4,.32,"#ffb3cf");oval(x+w-.1,y+1.55,.45,.36,"#ffb3cf");ctx.restore();rr(x,y,w,1.65,.12);paint(null,INK,.07)});
+}
+function drawLabels(){}
+
+/* ---------- A* ---------- */
+function findPath(sx,sy,tx,ty){
+  const {grid,gw,gh}=L;const cell=(x,y)=>[Math.max(0,Math.min(gw-1,Math.floor(x/G))),Math.max(0,Math.min(gh-1,Math.floor(y/G)))];
+  const [a,b]=cell(sx,sy),[c,d]=cell(tx,ty);const id=(i,j)=>j*gw+i;
+  const free=(i,j)=>i>=0&&j>=0&&i<gw&&j<gh&&(!grid[id(i,j)]||(i===c&&j===d)||(i===a&&j===b));
+  const g=new Map(),prev=new Map(),open=[[Math.hypot(c-a,d-b),a,b]];g.set(id(a,b),0);
+  const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+  let found=false,guard=0;
+  while(open.length&&guard++<30000){
+    open.sort((p,q)=>p[0]-q[0]);const [,i,j]=open.shift();
+    if(i===c&&j===d){found=true;break}
+    for(const [di,dj] of dirs){const ni=i+di,nj=j+dj;if(!free(ni,nj))continue;
+      if(di&&dj&&(!free(i+di,j)||!free(i,j+dj)))continue;
+      const ng=g.get(id(i,j))+(di&&dj?1.41:1);
+      if(!g.has(id(ni,nj))||ng<g.get(id(ni,nj))){g.set(id(ni,nj),ng);prev.set(id(ni,nj),[i,j]);open.push([ng+Math.hypot(c-ni,d-nj),ni,nj])}}
+  }
+  if(!found)return null;
+  const pts=[];let cur=[c,d];while(cur&&!(cur[0]===a&&cur[1]===b)){pts.push([cur[0]*G+G/2,cur[1]*G+G/2]);cur=prev.get(id(cur[0],cur[1]))}
+  pts.reverse();
+  const out=[];pts.forEach(p=>{const q=out[out.length-1],r=out[out.length-2];
+    if(q&&r&&(q[0]-r[0])*(p[1]-q[1])===(q[1]-r[1])*(p[0]-q[0])&&Math.sign(q[0]-r[0])===Math.sign(p[0]-q[0])&&Math.sign(q[1]-r[1])===Math.sign(p[1]-q[1]))out[out.length-1]=p;else out.push(p)});
+  return out;
+}
+
+/* ---------- mga character (anime chibi) ---------- */
+const DEF=id=>({skin:{ahka:"#ffd6b8",chariot:"#ffe0c7",zam:"#ffd9bc",zareb:"#f5c29a",teemo:"#ffd3b0",cally:"#ffdcc2",abi:"#f7c6a0",star:"#ffe0c7"}[id],hair:{ahka:"#2b2a45",chariot:"#7a3f8f",zam:"#c4622d",zareb:"#33505c",teemo:"#8a5a34",cally:"#33305a",abi:"#a8392f",star:"#5b3a86"}[id],shirt:HEX[id],pants:"#4a5578",style:AGENTS[id].gender==="f"?"long":"short",face:null});
+let CH={};
+try{CH=JSON.parse(localStorage.getItem("ahka_chars")||"{}")||{}}catch(e){CH={}}
+const FACEIMG={};
+function spec(id){return Object.assign(DEF(id),CH[id]||{})}
+function loadFace(id){const s=CH[id];if(s&&s.face){const im=new Image();im.onload=()=>{FACEIMG[id]=im;paintAva()};im.src=s.face}else delete FACEIMG[id]}
+function saveChars(){try{localStorage.setItem("ahka_chars",JSON.stringify(CH))}catch(e){}}
+
+function eye(x,y,col,blink){
+  if(blink){ctx.beginPath();ctx.arc(x,y-.08,.17,.15*Math.PI,.85*Math.PI);paint(null,INK,.08);return}
+  oval(x,y,.19,.25,"#fff");oval(x,y+.03,.155,.21,col);oval(x,y+.07,.08,.12,"#1c1226");
+  oval(x-.06,y-.08,.07,.08,"#fff");oval(x+.07,y+.12,.035,.035,"#fff");
+  ctx.beginPath();ctx.moveTo(x-.23,y-.15);ctx.quadraticCurveTo(x,y-.36,x+.23,y-.15);paint(null,INK,.1);
+}
+/* (0,0) = paa. dir: u d l r */
+function drawChibi2D(id,o){
+  const sp=spec(id),dir=o.dir||"d",back=dir==="u",side=dir==="l"||dir==="r",t=o.t;
+  const sw=o.walk?Math.sin(t/(o.run?65:120)):0,sit=o.sit;
+  const bob=o.walk?-Math.abs(sw)*.12:(still?0:Math.sin(t/600+id.length)*.03);
+  ctx.save();
+  if(dir==="l")ctx.scale(-1,1);
+  // mga paa
+  if(!sit){[-1,1].forEach(s=>{const lift=Math.max(0,s*sw)*.18,x=side?s*sw*.28:s*.23;box(x-.17,-.68-lift,.34,.6,sp.pants,.12);box(x-.2,-.2-lift,side?.5:.4,.24,"#3b2f4a",.12)})}
+  else if(!back){[-1,1].forEach(s=>{box(s*.28-.19,-.55,.38,.42,sp.pants,.14);box(s*.28-.22,-.2,.44,.24,"#3b2f4a",.12)})}
+  ctx.translate(0,bob+(sit?.12:0));
+  const hy=-2.08,long=sp.style==="long",bald=sp.style==="bald",h=sp.hair,hs=mix(h,-.28),hl=mix(h,.38);
+  // buhok sa likod
+  if(long&&!back){ctx.beginPath();ctx.moveTo(-.85,hy);ctx.quadraticCurveTo(-1.15,-1,-.78,-.78);ctx.lineTo(-.4,-1.05);ctx.lineTo(.4,-1.05);ctx.lineTo(side?.2:.78,-.78);ctx.quadraticCurveTo(side?.6:1.15,-1,.85,hy);ctx.closePath();paint(hs)}
+  // mga braso sa likod ng katawan kapag nagta-type
+  const type=o.typing?Math.sin(t/(o.busy?60:140))*.09:0;
+  const arm=(s,dy,sw2)=>{ctx.save();ctx.translate(s*.45,-1.3);ctx.rotate(sw2);box(-.14,0,.28,.55+dy,sp.shirt,.14);oval(0,.62+dy,.14,.14,sp.skin,INK,.07);ctx.restore()};
+  if(o.typing&&back){arm(-1,type-.15,.55);arm(1,-type-.15,-.55)}
+  // katawan
+  ctx.beginPath();ctx.moveTo(-.38,-1.4);ctx.lineTo(.38,-1.4);ctx.lineTo(.52,-.56);ctx.quadraticCurveTo(0,-.42,-.52,-.56);ctx.closePath();paint(sp.shirt);
+  poly([[.18,-1.36],[.38,-1.38],[.49,-.6],[.24,-.54]],mix(sp.shirt,-.22),null);
+  if(!back){
+    if(id==="ahka"){poly([[-.24,-1.4],[0,-1.08],[.24,-1.4]],"#fff",INK,.05);poly([[-.08,-1.22],[.08,-1.22],[.12,-.72],[0,-.6],[-.12,-.72]],"#e0485a",INK,.05)}
+    else if((AGENTS[id]&&AGENTS[id].gender==="f")){poly([[-.32,-1.4],[0,-1.12],[.32,-1.4]],"#fff",INK,.05);poly([[0,-1.12],[-.24,-1.22],[-.22,-.98]],"#ffe08a",INK,.04);poly([[0,-1.12],[.24,-1.22],[.22,-.98]],"#ffe08a",INK,.04)}
+    else{ctx.beginPath();ctx.arc(0,-1.4,.22,0,Math.PI);paint("#fff",INK,.05);stroke([[-.1,-1.14],[-.12,-.82]],"#fff",.07);stroke([[.1,-1.14],[.12,-.82]],"#fff",.07)}
+  }
+  if(!(o.typing&&back)){
+    if(side){arm(.0,0,sw*.6)}else{arm(-1,0,.22+sw*.45);arm(1,0,-.22+sw*.45)}
+  }
+  // ulo
+  if(!side){oval(-.82,hy+.1,.13,.18,sp.skin,INK,.07);oval(.82,hy+.1,.13,.18,sp.skin,INK,.07)}
+  ctx.beginPath();ctx.moveTo(-.84,hy-.1);ctx.bezierCurveTo(-.9,hy-1.1,.9,hy-1.1,.84,hy-.1);ctx.bezierCurveTo(.82,hy+.5,.28,hy+.82,0,hy+.82);ctx.bezierCurveTo(-.28,hy+.82,-.82,hy+.5,-.84,hy-.1);ctx.closePath();paint(sp.skin);
+  // mukha
+  if(!back){
+    const im=FACEIMG[id],fx=side?.26:0;
+    if(im){ctx.save();ctx.beginPath();ctx.ellipse(fx*.5,hy+.1,.7,.68,0,0,Math.PI*2);ctx.clip();ctx.drawImage(im,fx*.5-.72,hy-.62,1.44,1.44);ctx.restore()}
+    else{
+      const blink=!still&&((t+id.charCodeAt(0)*531)%3600)<130||o.mood==="antok",ey=hy+.18,col=EYE[id];
+      if(side){eye(.18,ey,col,blink);eye(.62,ey,col,blink)}else{eye(-.36,ey,col,blink);eye(.36,ey,col,blink)}
+      oval(fx-.55,hy+.47,.15,.08,"rgba(255,105,130,.5)");if(!side)oval(.55,hy+.47,.15,.08,"rgba(255,105,130,.5)");
+      if(o.talk&&(t/160|0)%2)oval(fx+(side?.1:0),hy+.58,.1,.11,"#a8344c",INK,.05);
+      else{ctx.beginPath();ctx.arc(fx+(side?.1:0),hy+.5,.12,.2*Math.PI,.8*Math.PI);paint(null,INK,.07)}
+    }
+    if(id==="teemo"&&!im){const xs=side?[.18,.62]:[-.36,.36];xs.forEach(x=>{ctx.beginPath();ctx.ellipse(x,hy+.19,.29,.3,0,0,Math.PI*2);paint(null,"#4a2c66",.07)});stroke([[xs[0]+.29,hy+.15],[xs[1]-.29,hy+.15]],"#4a2c66",.07)}
+  }
+  // buhok sa harap
+  if(!bald){
+    if(back){
+      ctx.beginPath();ctx.moveTo(-.9,hy+.15);ctx.bezierCurveTo(-1.05,hy-1.25,1.05,hy-1.25,.9,hy+.15);
+      if(long){ctx.quadraticCurveTo(1.1,-1,.7,-.8);ctx.lineTo(.35,-1);ctx.lineTo(0,-.78);ctx.lineTo(-.35,-1);ctx.lineTo(-.7,-.8);ctx.quadraticCurveTo(-1.1,-1,-.9,hy+.15)}
+      else{ctx.lineTo(.62,hy+.66);ctx.lineTo(.3,hy+.5);ctx.lineTo(0,hy+.72);ctx.lineTo(-.3,hy+.5);ctx.lineTo(-.62,hy+.66)}
+      ctx.closePath();paint(h);stroke([[0,hy-.5],[.05,hy+.3]],hs,.08);
+    }else{
+      ctx.beginPath();ctx.moveTo(-.9,hy+(long?.55:.2));ctx.bezierCurveTo(-1.15,hy-1.3,1.15,hy-1.3,.9,hy+(long?.55:.2));
+      ctx.lineTo(.68,hy+.02);ctx.lineTo(.58,hy-.2);ctx.lineTo(.4,hy+(long?-.02:-.12));ctx.lineTo(.22,hy-.34);ctx.lineTo(-.02,hy-.02);ctx.lineTo(-.14,hy-.36);ctx.lineTo(-.44,hy-.06);ctx.lineTo(-.56,hy-.28);ctx.lineTo(-.7,hy+.04);
+      ctx.closePath();paint(h);
+    }
+    ctx.beginPath();ctx.arc(0,hy+.05,.66,1.18*Math.PI,1.5*Math.PI);paint(null,hl,.14);
+    ctx.beginPath();ctx.arc(0,hy+.05,.66,1.58*Math.PI,1.66*Math.PI);paint(null,hl,.14);
+    if(!long){ctx.beginPath();ctx.moveTo(-.1,hy-.9);ctx.quadraticCurveTo(0,hy-1.35,.42,hy-1.18);ctx.quadraticCurveTo(.15,hy-1.1,.2,hy-.88);paint(h,INK,.07)}
+  }else oval(-.28,hy-.55,.18,.1,"rgba(255,255,255,.7)");
+  // palamuti
+  if(id==="chariot"){const x=back?-.5:.58,y=hy-.7;poly([[x,y],[x-.4,y-.26],[x-.4,y+.24]],"#ff5d8f");poly([[x,y],[x+.4,y-.26],[x+.4,y+.24]],"#ff5d8f");oval(x,y,.12,.12,"#ff8fb3",INK,.06)}
+  if(id==="zam"){star(back?.5:-.6,hy-.52,.3,"#fff27a");star(back?.5:-.6,hy-.52,.13,"#fff")}
+  if(id==="zareb"){ctx.beginPath();ctx.arc(0,hy,.93,1.08*Math.PI,1.92*Math.PI);paint(null,"#3b3552",.14);(side?[-.1]:[-.88,.88]).forEach(x=>{box(x-.16,hy-.18,.32,.56,"#45d6a0",.15)})}
+  if(id==="cally"){const x=back?-.55:.55,y=hy-.68;oval(x,y,.27,.27,"#6ff0dc",INK,.07);stroke([[x-.12,y],[x-.02,y+.1],[x+.14,y-.1]],INK,.08)}
+  if(id==="abi"){ctx.save();ctx.translate(.1,hy-.82);ctx.rotate(.18);oval(0,0,.72,.27,"#3a3f7a",INK,.08);oval(0,-.28,.09,.09,"#3a3f7a",INK,.06);ctx.restore()}
+  if(id==="star"){ctx.beginPath();ctx.arc(0,hy,.95,1.08*Math.PI,1.92*Math.PI);paint(null,"#3b3552",.14);(side?[-.1]:[-.9,.9]).forEach(x=>box(x-.16,hy-.18,.32,.56,"#ffd45e",.15));
+    if(!back){stroke([[side?-.05:.9,hy+.3],[side?.5:.45,hy+.62]],"#3b3552",.09);oval(side?.55:.42,hy+.63,.12,.1,"#3b3552",INK,.04)}}
+  ctx.restore();
+}
+/* ===== 3D chibi characters rendered with Three.js inside the office scene ===== */
+let R3={ok:false,cache:{}};
+(function(){
+  if(!window.THREE)return;
+  try{
+    const r=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+    r.setSize(320,400,false);r.setPixelRatio(1);
+    r.outputEncoding=THREE.sRGBEncoding;
+    r.toneMapping=THREE.ACESFilmicToneMapping;
+    r.toneMappingExposure=1.12;
+    const sc=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1.6,1.6,2,-2,.1,30),tl=.2;
+    cam.position.set(0,1.55+Math.sin(tl)*10,Math.cos(tl)*10);cam.lookAt(0,1.55,0);
+    sc.add(new THREE.HemisphereLight(0xffffff,0x7b82a8,.95));
+    const dl=new THREE.DirectionalLight(0xfff1d8,1.05);dl.position.set(-3,7,5);sc.add(dl);
+    const fill=new THREE.DirectionalLight(0x75cfff,.38);fill.position.set(4,3,-4);sc.add(fill);
+    const gm=new THREE.DataTexture(new Uint8Array([120,200,255]),3,1,THREE.LuminanceFormat);gm.minFilter=gm.magFilter=THREE.NearestFilter;gm.needsUpdate=true;
+    R3={ok:true,r,sc,cam,gm,ink:new THREE.MeshBasicMaterial({color:0x3a2740,side:THREE.BackSide}),cache:{}};
+  }catch(e){}
+})();
+function paintFace(s,id,blink,talk){
+  const x=s.fc.getContext("2d"),W=256,H=240,im=FACEIMG[id];x.clearRect(0,0,W,H);
+  if(im){x.save();x.beginPath();x.ellipse(W/2,H*.52,W*.4,H*.4,0,0,7);x.clip();x.drawImage(im,W*.1,H*.12,W*.8,H*.8);x.restore()}
+  else{
+    x.lineCap="round";
+    [.27,.73].forEach(u=>{const ex=W*u,ey=H*.6;
+      if(blink){x.beginPath();x.arc(ex,ey-4,22,.15*Math.PI,.85*Math.PI);x.lineWidth=6;x.strokeStyle=INK;x.stroke();return}
+      x.fillStyle="#fff";x.beginPath();x.ellipse(ex,ey,27,36,0,0,7);x.fill();
+      x.fillStyle=EYE[id];x.beginPath();x.ellipse(ex,ey+4,22,31,0,0,7);x.fill();
+      x.fillStyle="#1c1226";x.beginPath();x.ellipse(ex,ey+8,12,19,0,0,7);x.fill();
+      x.fillStyle="#fff";x.beginPath();x.ellipse(ex-8,ey-9,8,10,0,0,7);x.fill();x.beginPath();x.arc(ex+9,ey+14,4,0,7);x.fill();
+      x.strokeStyle=INK;x.lineWidth=7;x.beginPath();x.moveTo(ex-30,ey-18);x.quadraticCurveTo(ex,ey-46,ex+30,ey-18);x.stroke()});
+    x.fillStyle="rgba(255,105,130,.5)";[.14,.86].forEach(u=>{x.beginPath();x.ellipse(W*u,H*.8,16,9,0,0,7);x.fill()});
+    x.strokeStyle=INK;x.lineWidth=5;
+    if(talk){x.fillStyle="#a8344c";x.beginPath();x.ellipse(W/2,H*.86,11,13,0,0,7);x.fill();x.stroke()}
+    else{x.beginPath();x.arc(W/2,H*.8,14,.2*Math.PI,.8*Math.PI);x.stroke()}
+    if(id==="teemo"){x.strokeStyle="#4a2c66";[.27,.73].forEach(u=>{x.beginPath();x.ellipse(W*u,H*.6,40,43,0,0,7);x.stroke()});x.beginPath();x.moveTo(W*.27+40,H*.58);x.lineTo(W*.73-40,H*.58);x.stroke()}
+  }
+  s.ft.needsUpdate=true;
+}
+function build3(id,sp){
+  const T3=THREE,g=new T3.Group(),P={};
+  const m3=(geo,col,s)=>{const m=new T3.Mesh(geo,new T3.MeshToonMaterial({color:col,gradientMap:R3.gm}));if(s!==0){const o=new T3.Mesh(geo,R3.ink);o.scale.setScalar(s||1.06);m.add(o)}return m};
+  const at=(o,x,y,z,p)=>{o.position.set(x,y,z);(p||g).add(o);return o};
+  const sph=(r,c,s)=>m3(new T3.SphereGeometry(r,20,16),c,s),cyl=(a,b,h,c,s)=>m3(new T3.CylinderGeometry(a,b,h,16),c,s);
+  P.legs=[-1,1].map(s=>{const pv=new T3.Group();pv.position.set(s*.2,.62,0);g.add(pv);at(cyl(.15,.14,.5,sp.pants),0,-.25,0,pv);const sh=sph(.2,"#3b2f4a");sh.scale.set(1,.62,1.3);at(sh,0,-.52,.06,pv);return pv});
+  const body=P.body=new T3.Group();g.add(body);
+  at(cyl(.34,.46,.8,sp.shirt),0,.95,0,body);
+  P.arms=[-1,1].map(s=>{const pv=new T3.Group();pv.position.set(s*.46,1.25,0);body.add(pv);at(cyl(.11,.1,.5,sp.shirt),0,-.25,0,pv);at(sph(.13,sp.skin),0,-.56,0,pv);return pv});
+  const cl=m3(new T3.TorusGeometry(.33,.06,8,20),"#ffffff",0);cl.rotation.x=Math.PI/2;at(cl,0,1.34,0,body);
+  if(id==="ahka")at(m3(new T3.BoxGeometry(.13,.5,.05),"#e0485a",0),0,1.02,.42,body);
+  const hd=new T3.Group();hd.position.y=1.95;body.add(hd);
+  at(sph(.82,sp.skin,1.05),0,0,0,hd);
+  [-1,1].forEach(s=>at(sph(.14,sp.skin,0),s*.8,-.05,0,hd));
+  const fc=document.createElement("canvas");fc.width=256;fc.height=240;const ft=new T3.CanvasTexture(fc);
+  at(new T3.Mesh(new T3.SphereGeometry(.83,28,20,Math.PI/2-.78,1.56,Math.PI/2-.7,1.4),new T3.MeshBasicMaterial({map:ft,transparent:true})),0,0,0,hd);
+  if(sp.style!=="bald"){
+    const cap=m3(new T3.SphereGeometry(.9,28,20,0,Math.PI*2,0,1.62),sp.hair,1.04);cap.rotation.x=-.32;at(cap,0,.02,-.02,hd);
+    [[-.42,.34,.7],[0,.38,.74],[.42,.34,.7]].forEach(p=>{const b=sph(.26,sp.hair,1.05);b.scale.set(1,1.15,.6);at(b,p[0],p[1],p[2],hd)});
+    if(sp.style==="long"){const bk=sph(.86,sp.hair,1.04);bk.scale.set(1,1.2,.62);at(bk,0,-.55,-.42,hd);
+      [-1,1].forEach(s=>{const l=sph(.2,sp.hair,1.06);l.scale.set(.8,2.4,.9);at(l,s*.82,-.38,.1,hd)})}
+  }
+  const phones=c=>{const a=m3(new T3.TorusGeometry(.98,.06,8,24,Math.PI),c,0);at(a,0,0,0,hd);[-1,1].forEach(s=>{const u=cyl(.24,.24,.16,c);u.rotation.z=Math.PI/2;at(u,s*.93,-.02,0,hd)})};
+  if(id==="chariot")[-1,1].forEach(s=>{const c=m3(new T3.ConeGeometry(.2,.4,12),"#ff5d8f");c.rotation.z=s*Math.PI/2;at(c,.55+s*.2,.66,.4,hd);if(s>0)at(sph(.1,"#ff8fb3"),.55,.66,.42,hd)});
+  if(id==="zam")at(m3(new T3.OctahedronGeometry(.18),"#fff27a"),-.55,.66,.42,hd);
+  if(id==="cally")at(sph(.17,"#6ff0dc"),.55,.66,.4,hd);
+  if(id==="zareb")phones("#45d6a0");
+  if(id==="star"){phones("#ffd45e");[[.9,-.12,.18],[.82,-.28,.38]].forEach(p=>at(sph(.04,"#3b3552",0),p[0],p[1],p[2],hd));at(sph(.1,"#3b3552"),.7,-.4,.55,hd)}
+  if(id==="abi"){const b=sph(.62,"#3a3f7a");b.scale.set(1.15,.38,1.15);b.rotation.z=.18;at(b,.08,.9,0,hd);at(sph(.07,"#3a3f7a",0),.12,1.1,0,hd)}
+  R3.sc.add(g);
+  return {g,P,fc,ft};
+}
+function drawChibi(id,o){
+  if(!R3.ok)return drawChibi2D(id,o);
+  try{
+    const sp=spec(id),key=JSON.stringify([sp.skin,sp.hair,sp.shirt,sp.pants,sp.style,!!FACEIMG[id]]);
+    let m=R3.cache[id];
+    if(!m||m.key!==key){if(m)R3.sc.remove(m.g);m=R3.cache[id]=build3(id,sp);m.key=key;m.fk=""}
+    const t=o.t,dir=o.dir||"d",sw=o.walk?Math.sin(t/(o.run?65:120)):0,sit=o.sit,P=m.P;
+    const blink=!still&&((t+id.charCodeAt(0)*531)%3600)<130||o.mood==="antok",talk=!!(o.talk&&(t/160|0)%2),fk=blink+"|"+talk;
+    if(fk!==m.fk){paintFace(m,id,blink,talk);m.fk=fk}
+    m.g.rotation.y={d:0,u:Math.PI,l:-1.15,r:1.15}[dir];
+    const bob=o.walk?Math.abs(sw)*.1:(still?0:Math.sin(t/600+id.length)*.03),ty=o.typing?Math.sin(t/(o.busy?60:140))*.12:0;
+    P.body.position.y=bob-(sit?.12:0);
+    P.legs.forEach((l,i)=>{l.rotation.x=sit?-1.35:(i?1:-1)*sw*.75;l.position.y=sit?.5:.62});
+    P.arms.forEach((a,i)=>{const s=i?1:-1;a.rotation.x=o.typing?-1.1+(i?-ty:ty):-s*sw*.75;a.rotation.z=o.typing?0:s*.14});
+    Object.values(R3.cache).forEach(c=>{c.g.visible=c===m});
+    R3.r.render(R3.sc,R3.cam);
+    ctx.drawImage(R3.r.domElement,-1.6,-3.52,3.2,4);
+  }catch(e){R3.ok=false;drawChibi2D(id,o)}
+}
+function emote(w,t){
+  const y=-3.55+(still?0:Math.sin(t/300)*.08);
+  if(w.busy){ctx.beginPath();ctx.moveTo(1.05,-2.9);ctx.quadraticCurveTo(1.4,-2.35,1.05,-2.32);ctx.quadraticCurveTo(.7,-2.35,1.05,-2.9);paint("#8fd8ff",INK,.06)}
+  else if(w.arrived&&!w.moving&&w.act==="lounge"){text("♪",1.1,y+1,.9,"#fff27a");star(-1.1,-2.7,.22,"#fff")}
+  else if(w.arrived&&!w.moving&&w.act==="coffee")text("♥",1.1,y+1,.9,"#ff6b8a");
+  else if(w.talking){star(1.15,-3,.26,"#fff27a");star(-1.2,-2.4,.18,"#fff")}
+  else if(w.mood==="kilig")text("♥",1.1,y+1,.8,"#ff6b8a");
+  else if(w.mood==="antok")text("z",1.1,y+1,.8,"#bfe9ff");
+  else if(w.mood==="inspired"||w.mood==="sabik"||w.mood==="proud")star(1.15,-3,.26,"#fff27a");
+  else if(w.mood==="hyper"){star(1.15,-3,.26,"#ff8fb3");star(-1.2,-2.5,.18,"#fff")}
+}
+function drawChar(w,t){
+  const x=w.px/T,z=w.py/T,seated=w.seated&&!w.moving;
+  shadow(x,z+.05,.7,.24);
+  ctx.save();ctx.translate(x,z+(seated?-.2:0));
+  drawChibi(w.id,{dir:w.dir,t,walk:w.moving,sit:seated,typing:w.arrived&&seated&&w.act==="work"&&w.busy,run:w.moving&&running(w),busy:w.busy,talk:w.talking,mood:w.mood});
+  emote(w,t);ctx.restore();
+}
+/* maliit na mukha sa chat */
+function paintAva(){
+  if(!cur)return;const c=document.createElement("canvas");c.width=c.height=120;const keep=ctx;ctx=c.getContext("2d");
+  try{ctx.setTransform(54,0,0,54,60,176);drawChibi(cur,{dir:"d",t:1000})}finally{ctx=keep}
+  const av=document.getElementById("ava");av.textContent="";av.style.background="url("+c.toDataURL()+") center/cover, "+mix(HEX[cur],.55);
+}
+
+/* ---------- camera at render ---------- */
+const CAM={W:390,H:693,dpr:1,base:16,s:16,x:12,y:17.5,zoom:1,userZoom:1,panX:0,panY:0,focus:null,cy:.5};
+function resize(){
+  const r=frameEl.getBoundingClientRect();CAM.dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(r.width*CAM.dpr);cv.height=Math.round(r.height*CAM.dpr);CAM.W=r.width;CAM.H=r.height;
+  CAM.base=Math.min(r.width/24.7,(r.height-44)/42);
+}
+window.addEventListener("resize",resize);
+const toScreen=(x,y)=>[CAM.W/2+(x-CAM.x)*CAM.s,CAM.H*CAM.cy+(y-CAM.y)*CAM.s];
+let lastT=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  if(!L||now-lastT<33)return;lastT=now;
+  const f=CAM.focus,uz=CAM.userZoom;
+  const tz=(f?1.55:1)*uz;
+  let tx=f?W[f].px/T:12+CAM.panX,ty=f?W[f].py/T-1.4:17.6+CAM.panY;
+  CAM.zoom+=(tz-CAM.zoom)*.14;CAM.x+=(tx-CAM.x)*.14;CAM.y+=(ty-CAM.y)*.14;CAM.cy+=((f?.12:.515)-CAM.cy)*.14;
+  CAM.s=CAM.base*CAM.zoom;
+  ctx.setTransform(1,0,0,1,0,0);
+  const bg=ctx.createLinearGradient(0,0,0,cv.height);bg.addColorStop(0,ENV.bg[0]);bg.addColorStop(.55,ENV.bg[1]);bg.addColorStop(1,ENV.bg[2]);ctx.fillStyle=bg;ctx.fillRect(0,0,cv.width,cv.height);
+  const k=CAM.s*CAM.dpr,o=toScreen(0,0);ctx.setTransform(k,0,0,k,o[0]*CAM.dpr,o[1]*CAM.dpr);
+  drawBackdrop(now);
+  // 3D lighting pass: subtle floor grid, ambient vignette and perspective depth cues.
+  ctx.save();
+  ctx.globalAlpha=.12;
+  for(let gx=0;gx<=24;gx+=2)stroke([[gx,0],[gx,38]],"rgba(225,244,255,.55)",.025);
+  for(let gz=0;gz<=38;gz+=2)stroke([[0,gz],[24,gz]],"rgba(225,244,255,.55)",.025);
+  ctx.restore();
+  const items=L.items.concat(ORDER.map(id=>W[id]).map(w=>({z:w.py/T,draw:()=>drawChar(w,now)})));
+  items.sort((a,b)=>a.z-b.z).forEach(i=>i.draw(now));
+  drawLabels();
+  if(!still)for(let i=0;i<14;i++){const p=(now/(9000+i*500)+i*.137)%1,x=(i*7.3)%24+Math.sin(now/900+i)*.8,y=-3+p*41;
+    ctx.save();ctx.translate(x,y);ctx.rotate(now/700+i);star(0,0,.2,"rgba(190,235,255,.8)");ctx.restore()}
+  if(ENV.tintOn){ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation="multiply";ctx.fillStyle=ENV.tint;ctx.fillRect(0,0,cv.width,cv.height);ctx.globalCompositeOperation="source-over"}
+  // overlay: pindutan ng mga agent at ng screen
+  ORDER.forEach(id=>{const w=W[id],p=toScreen(w.px/T,w.py/T),e=w.el;
+    e.style.left=p[0]+"px";e.style.top=p[1]+"px";e.style.width=Math.max(26,CAM.s*1.9)+"px";e.style.height=Math.max(44,CAM.s*(w.seated?3:3.2))+"px";e.style.zIndex=5+Math.round(w.py/T)});
+  if(L.ai&&window.aiBtn){const g=L.ai,c=toScreen(g.x,g.y);Object.assign(aiBtn.style,{left:c[0]+"px",top:c[1]+"px",width:(g.w*CAM.s)+"px",height:(g.h*CAM.s)+"px"})}
+  if(L.credit&&window.crBtn){const g=L.credit,c=toScreen(g.x,g.y);Object.assign(crBtn.style,{left:c[0]+"px",top:c[1]+"px",width:(g.w*CAM.s)+"px",height:(g.h*CAM.s)+"px"});const l="Credit na nagamit: "+crShow()+"%";if(crBtn.getAttribute("aria-label")!==l)crBtn.setAttribute("aria-label",l)}
+  if(L.big&&window.bigBtn){const g=L.big,c=toScreen(g.x,g.y);Object.assign(bigBtn.style,{left:c[0]+"px",top:c[1]+"px",width:(g.w*CAM.s)+"px",height:(g.h*CAM.s)+"px"})}
+}
+
+/* ---------- mga agent ---------- */
+function setBusy(id,on){const w=W[id];w.busy=on;w.el.classList.toggle("busy",on);if(on)w.sp.classList.remove("txt","on")}
+function sel(id){ORDER.forEach(k=>W[k].el.classList.toggle("sel",k===id));CAM.focus=id||null}
+function setTalking(id){ORDER.forEach(k=>{W[k].talking=(k===id)})}
+function say(w,text,ms){if(w.busy)return;w.sp.textContent=text;w.sp.classList.add("txt","on");clearTimeout(w._t);w._t=setTimeout(()=>w.sp.classList.remove("on"),ms||3200)}
+const running=w=>w.busy||w.task;
+const forced=w=>w.busy||w.talking||w.task;
+const SPEED=34;
+function faceDir(w,dx,dy){w.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?"l":"r"):(dy<0?"u":"d")}
+async function walkPts(w,pts,g){
+  for(const p of pts){
+    if(g!==gen)return false;
+    const dx=p[0]-w.px,dy=p[1]-w.py,dist=Math.hypot(dx,dy);
+    if(dist<.5)continue;
+    faceDir(w,dx,dy);w.moving=true;w.seated=false;
+    const t0=performance.now(),sx=w.px,sy=w.py,dur=dist/(running(w)?80:SPEED)*1000;
+    await new Promise(res=>{const tick=()=>{if(g!==gen)return res();const k=Math.min(1,(performance.now()-t0)/dur);w.px=sx+dx*k;w.py=sy+dy*k;if(k<1)setTimeout(tick,16);else res()};tick()});
+  }
+  return g===gen;
+}
+async function goTo(w,spot,act){
+  const g=gen;
+  if(w.spot&&"occ" in w.spot)w.spot.occ=null;
+  const from=w.spot;w.spot=spot;if("occ" in spot)spot.occ=w.id;
+  w.arrived=false;
+  if(from&&from.ex!==undefined){if(!await walkPts(w,[[from.ex,from.ey]],g))return false}
+  const path=findPath(w.px,w.py,spot.ex,spot.ey);
+  if(!await walkPts(w,path||[[spot.ex,spot.ey]],g))return false;
+  if(!await walkPts(w,[[spot.x,spot.y]],g))return false;
+  w.moving=false;w.seated=!!spot.seated;
+  w.dir=spot.face;w.act=act;w.arrived=true;
+  if(act!=="work"||Math.random()<.4)say(w,pick(SAY[act]));
+  return true;
+}
+function freeSpot(act){const l=L.spots.filter(s=>s.act===act&&!s.occ);return l.length?pick(l):null}
+function needAct(w){const c=[["cr",w.n.bladder],["lounge",w.n.fun],["coffee",w.n.energy]].filter(x=>x[1]<30).sort((a,b)=>a[1]-b[1]);return c.length?c[0][0]:"work"}
+async function life(w,g){
+  await sleep(rnd(1500,6000));
+  while(g===gen){
+    try{
+      const desk=L.seats[w.id];
+      if(forced(w)){if(w.act!=="work"||!w.arrived)await goTo(w,desk,"work");await sleep(400);continue}
+      const act=needAct(w);
+      if(act==="work"){if(w.act!=="work"||!w.arrived)await goTo(w,desk,"work");await sleep(500);continue}
+      const sp=freeSpot(act);
+      if(!sp){w.n[NEEDKEY[act]]+=8;await sleep(1500);continue}
+      const ok=await goTo(w,sp,act);if(!ok)continue;
+      const t0=performance.now();
+      while(g===gen&&performance.now()-t0<16000&&!forced(w)&&w.n[NEEDKEY[act]]<88)await sleep(300);
+      if(w.spot&&"occ" in w.spot)w.spot.occ=null;
+      if(!forced(w))await sleep(250);
+    }catch(e){await sleep(1000)}
+  }
+}
+setInterval(()=>{
+  ORDER.forEach(id=>{const w=W[id];if(!w)return;
+    w.n.energy-=.55;w.n.bladder-=.8;w.n.fun-=.9;
+    if(w.arrived&&w.act!=="work")w.n[NEEDKEY[w.act]]+=14;
+    ["energy","bladder","fun"].forEach(k=>{w.n[k]=Math.max(0,Math.min(100,w.n[k]))});moodTick(w)});
+  if(typeof cur!=="undefined"&&cur&&W[cur])["energy","bladder","fun"].forEach(k=>{const e=document.getElementById("n-"+k);if(e)e.style.width=W[cur].n[k]+"%"});
+},1000);
+
+function initWorld(){
+  gen++;const g=gen;
+  resize();L=buildLayout();
+  ORDER.forEach(id=>{loadFace(id);
+    let w=W[id];const s=L.seats[id],a=AGENTS[id];
+    if(!w){
+      const el=document.createElement("button");el.type="button";el.className="ch";el.setAttribute("aria-label","Kausapin si "+a.name);
+      el.innerHTML='<div class="over"><div class="sp"></div><div class="nm">'+a.name+'</div><div class="md"></div></div>';
+      ovl.appendChild(el);el.addEventListener("click",()=>open(id));
+      w=W[id]={id,el,sp:el.querySelector(".sp"),busy:false,talking:false,md:el.querySelector(".md"),mood:pick(Object.keys(MOODS)),moodT:performance.now()+rnd(30000,90000),n:{energy:rnd(45,70),bladder:rnd(40,60),fun:rnd(40,60)}};
+    }
+    Object.assign(w,{px:s.x,py:s.y,dir:"u",moving:false,seated:true,act:"work",spot:s,arrived:true});
+  });
+  if(!window.crBtn){const b=document.createElement("button");b.type="button";b.className="bigscr";b.onclick=crOpen;ovl.appendChild(b);window.crBtn=b}
+  if(!window.bigBtn){const b=document.createElement("button");b.type="button";b.className="bigscr";b.setAttribute("aria-label","Buksan ang malaking screen ng mga tapos na gawa");b.onclick=openBoard;ovl.appendChild(b);window.bigBtn=b}
+  if(!window.aiBtn){const b=document.createElement("button");b.type="button";b.className="bigscr";b.setAttribute("aria-label","Buksan ang pipeline ng team");b.innerHTML='<div class="over"><div class="nm">PIPELINE</div></div>';b.onclick=openPipe;ovl.appendChild(b);window.aiBtn=b}
+  ORDER.forEach(id=>updMood(W[id]));
+  ORDER.forEach(id=>life(W[id],g));
+}
+/* ---------- paggalaw at zoom ---------- */
+(()=>{
+  const ptr=new Map();let last=null,pd=0;
+  const el=frameEl,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const zoom=f=>{CAM.userZoom=clamp(CAM.userZoom*f,1,3);if(CAM.userZoom===1)CAM.panX=CAM.panY=0};
+  el.addEventListener("pointerdown",e=>{if(e.target.closest(".ch,.bigscr,.chat,.board,.editor,.x,.btn"))return;ptr.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];try{el.setPointerCapture(e.pointerId)}catch(_){}});
+  el.addEventListener("pointermove",e=>{
+    if(!ptr.has(e.pointerId))return;
+    ptr.set(e.pointerId,[e.clientX,e.clientY]);
+    if(ptr.size===2){const [a,b]=[...ptr.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(d/pd);pd=d;return}
+    pd=0;const dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];
+    if(CAM.focus||CAM.userZoom<=1)return;
+    CAM.panX=clamp(CAM.panX-dx/CAM.s,-12,12);CAM.panY=clamp(CAM.panY-dy/CAM.s,-19,19);
+  });
+  const up=e=>{ptr.delete(e.pointerId);pd=0;if(ptr.size===1)last=[...ptr.values()][0]};
+  el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+  el.addEventListener("wheel",e=>{if(e.target.closest(".chat,.board,.editor"))return;e.preventDefault();zoom(e.deltaY<0?1.1:.91)},{passive:false});
+  el.addEventListener("dblclick",e=>{if(e.target.closest(".ch,.chat,.board,.editor"))return;CAM.userZoom=1;CAM.panX=CAM.panY=0});
+})();
+/* ===== Oras ng Pilipinas: umaga, hapon, gabi ===== */
+const NIGHT={t:[104,116,190],a:[11,22,64],b:[42,63,138],n:1,g:[[7,18,48],[22,48,110],[58,92,174]]};
+const DAWN={t:[255,205,190],a:[122,143,216],b:[255,201,168],n:.35,g:[[90,100,190],[240,160,170],[255,205,170]]};
+const DAY={t:[255,255,255],a:[90,174,255],b:[217,244,255],n:0,g:[[63,134,216],[127,192,242],[207,238,255]]};
+const DUSK={t:[255,190,150],a:[106,91,176],b:[255,154,106],n:.4,g:[[60,40,110],[220,100,100],[255,170,110]]};
+const STOPS=[[0,NIGHT],[5,NIGHT],[6.5,DAWN],[8,DAY],[16.5,DAY],[18,DUSK],[19.5,NIGHT],[24,NIGHT]];
+const lc=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+const rgb=a=>"rgb("+a.map(v=>Math.round(v)).join(",")+")";
+let ENV={tint:"#fff",tintOn:false,top:"#5aaeff",bot:"#d9f4ff",n:0,cloud:"#fff",bg:["#3f86d8","#7fc0f2","#cfeeff"]};
+function phHour(){
+  const m=/t=(\d+(?:\.\d+)?)/.exec(location.hash||"");if(m)return Math.min(23.99,+m[1]);
+  try{const p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Manila",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());const g=k=>+p.find(x=>x.type===k).value;return (g("hour")%24)+g("minute")/60}
+  catch(e){const d=new Date();return ((d.getUTCHours()+8)%24)+d.getUTCMinutes()/60}
+}
+function envUpdate(){
+  const h=phHour();let i=0;while(i<STOPS.length-2&&h>=STOPS[i+1][0])i++;
+  const [h0,A]=STOPS[i],[h1,B]=STOPS[i+1],k=Math.max(0,Math.min(1,(h-h0)/(h1-h0)));
+  const t=lc(A.t,B.t,k),n=A.n+(B.n-A.n)*k;
+  ENV={tint:rgb(t),tintOn:t.some(v=>v<254),top:rgb(lc(A.a,B.a,k)),bot:rgb(lc(A.b,B.b,k)),n,cloud:rgb(lc([255,255,255],[150,160,210],n)),bg:[0,1,2].map(j=>rgb(lc(A.g[j],B.g[j],k)))};
+  const hh=Math.floor(h),mm=Math.floor((h-hh)*60);
+  const lab=(h<5||h>=19.5)?"Gabi":h<11?"Umaga":h<13?"Tanghali":h<17.5?"Hapon":"Takipsilim";
+  const c=document.getElementById("clk");if(c)c.textContent=lab+" · "+(((hh+11)%12)+1)+":"+String(mm).padStart(2,"0")+(hh<12?" AM":" PM");
+}
+envUpdate();setInterval(envUpdate,15000);window.addEventListener("hashchange",envUpdate);
+
+/* ===== Mood ng mga agent ===== */
+const MOODS={
+  masaya:{e:"😄",n:"Masaya",say:["Ang saya ngayon!","Ang ganda ng araw!"]},
+  hyper:{e:"🤪",n:"Hyper",say:["Wooo, ang daming energy!","Tara, trabaho tayo!"]},
+  kilig:{e:"🥰",n:"Kilig",say:["Kilig much!","Hihi, ang sweet ng araw!"]},
+  chill:{e:"😎",n:"Chill",say:["Chill lang tayo.","Relax lang, kaya natin ito."]},
+  inspired:{e:"✨",n:"Inspired",say:["May naisip akong ideya!","Ang daming ideya ngayon!"]},
+  sabik:{e:"🤩",n:"Sabik",say:["Excited na ako!","Ano kaya ang susunod?"]},
+  proud:{e:"😤",n:"Proud",say:["Ang galing ko ngayon!","Ayos ang gawa natin!"]},
+  gutom:{e:"🤤",n:"Gutom",say:["Gutom na ako!","Meryenda muna tayo?"]},
+  antok:{e:"😴",n:"Antok",say:["Zzz... antok pa...","Kape muna, please."]},
+  nagmamadali:{e:"🙈",n:"Nagmamadali",say:["Excuse me, saglit!","CR muna!"]}
+};
+const moodTxt=w=>MOODS[w.mood].e+" "+MOODS[w.mood].n;
+function updMood(w){if(!w)return;w.md.textContent=moodTxt(w);if(typeof cur!=="undefined"&&cur===w.id){const r=document.getElementById("crole");if(r)r.textContent=AGENTS[w.id].role+" · "+moodTxt(w)}}
+function setMood(w,k){w.mood=k;w.moodT=performance.now()+rnd(40000,100000);updMood(w);say(w,pick(MOODS[k].say),3000)}
+function moodTick(w){
+  const now=performance.now();let k=w.mood;
+  if(w.n.energy<22)k="antok";
+  else if(w.mood==="antok"&&w.n.energy>45)k="hyper";
+  else if(w.n.bladder<15)k="nagmamadali";
+  else if(w.mood==="nagmamadali"&&w.n.bladder>40)k="chill";
+  else if(now>w.moodT){const ks=Object.keys(MOODS).filter(x=>x!==w.mood&&x!=="antok"&&x!=="nagmamadali");k=(ENV.n>.8&&Math.random()<.35)?"antok":pick(ks)}
+  if(k!==w.mood)setMood(w,k);
+}
+function moodNote(id){const w=W[id];if(!w||!w.mood)return "";return "\n\nMOOD MO NGAYON: "+MOODS[w.mood].n+". Ipakita ito nang bahagya at nakakatuwa sa tono ng pakikipag-usap (isang maikling parirala o biro lang) pero panatilihin ang trabaho, ang hinihinging format at ang UTOS kung mayroon. Huwag ilagay ang mood sa loob ng code block, prompt, caption o hashtag."}
+
+initWorld();requestAnimationFrame(frame);
+
+// AHKADEMIKS Gemini connection: hindi na kailangan ng Claude login.
+const AHKADEMIKS_AI_URL="https://curly-fog-c9d7ahka.bhun16.workers.dev/api/chat";
+let signedIn=true;
+function updLogin(){const bar=document.getElementById("loginBar");if(bar)bar.hidden=true}
+async function checkLogin(){signedIn=true;updLogin()}
+function open(id){
+  cur=id;const a=AGENTS[id];
+  if(!hist[id])hist[id]=[{role:"ai",text:a.greet}];
+  sel(id);setTalking(id);chat.hidden=false;updLogin();if(id==="star"&&signedIn!==true)checkLogin();document.body.classList.add('chatopen');
+  paintAva();
+  document.getElementById("cname").textContent=a.name;
+  document.getElementById("crole").textContent=a.role+" · "+moodTxt(W[id]);
+  render();
+  setTimeout(()=>input.focus({preventScroll:true}),250);
+}
+function copy(text,btn){
+  const done=()=>{const o=btn.textContent;btn.textContent="Na-copy";setTimeout(()=>btn.textContent=o,1200)};
+  try{navigator.clipboard.writeText(text).then(done,()=>fallback())}catch(e){fallback()}
+  function fallback(){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(e){}t.remove()}
+}
+function renderAI(el,text,id,noActs){
+  const parts=text.split("```");
+  parts.forEach((p,i)=>{
+    if(i%2===1){
+      const body=p.replace(/^[a-zA-Z]*\n/,"").trim();
+      const w=document.createElement("div");w.className="code";
+      const pre=document.createElement("pre");pre.textContent=body;
+      const b=document.createElement("button");b.type="button";b.className="btn";b.textContent="Copy";b.onclick=()=>copy(body,b);
+      w.append(pre,b);el.appendChild(w);
+    }else if(p.trim()){
+      const para=document.createElement("p");para.textContent=p.trim().replace(/\*\*/g,"");el.appendChild(para);
+    }
+  });
+  const a=AGENTS[id];
+  if(noActs)return;
+  const acts=document.createElement("div");acts.className="acts";
+  const cp=document.createElement("button");cp.type="button";cp.className="btn";cp.textContent="Copy lahat";cp.onclick=()=>copy(text,cp);acts.appendChild(cp);
+  if(a.next){const n=document.createElement("button");n.type="button";n.className="btn pri";n.textContent=a.nextLabel;
+    n.onclick=()=>{const nid=a.next;if(!hist[nid])hist[nid]=[{role:"ai",text:AGENTS[nid].greet}];open(nid);input.value="Galing kay "+a.name+":\n\n"+text+"\n\nGawin mo ang bahagi mo dito.";input.focus();autosize()}; acts.appendChild(n)}
+  if(["chariot","zam","teemo","abi"].includes(id)){const rv=document.createElement("button");rv.type="button";rv.className="btn";rv.textContent="Ipa-revise kay Cally";
+    rv.onclick=()=>{open("cally");input.value="Paki-revise ang gawang ito mula kay "+a.name+". Ang mali:\n\n\n---\n"+text;input.focus();autosize()};acts.appendChild(rv)}
+  el.appendChild(acts);
+}
+function render(){
+  msgs.textContent="";
+  hist[cur].forEach(m=>{
+    if(m.status){const t=document.createElement("div");t.className="st";t.textContent=m.text;msgs.appendChild(t);return}
+    const d=document.createElement("div");d.className="m "+(m.role==="me"?"me":"ai");
+    if(m.who&&m.who!==cur){const w=document.createElement("div");w.className="who";w.textContent=AGENTS[m.who].name+" · "+AGENTS[m.who].role;d.appendChild(w)}
+    if(m.role==="me")d.textContent=m.text;else if(m.pending){d.textContent="Nag-iisip si "+AGENTS[cur].name+"...";}else if(m.error){d.textContent=m.text}else renderAI(d,m.text,m.who||cur,m.noActs);
+    if(m.openBoard){const ob=document.createElement("button");ob.type="button";ob.className="btn pri";ob.style.marginTop="8px";ob.textContent="Buksan ang malaking screen";ob.onclick=openBoard;d.appendChild(ob)}
+    msgs.appendChild(d);
+  });
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function autosize(){input.style.height="46px";input.style.height=Math.min(input.scrollHeight,140)+"px"}
+input.addEventListener("input",autosize);
+input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submit()}});
+form.addEventListener("submit",e=>{e.preventDefault();submit()});
+document.getElementById("close").onclick=()=>{chat.hidden=true;cur=null;sel(null);setTalking(null);document.body.classList.remove('chatopen')};
+
+async function submit(){
+  const text=input.value.trim();
+  if(!text||!cur||busy)return;
+  const id=cur,a=AGENTS[id];
+  input.value="";autosize();
+  hist[id].push({role:"me",text});
+  const pend={role:"ai",pending:true};hist[id].push(pend);render();
+  // Chat requests are sent securely through the AHKADEMIKS Cloudflare Worker.
+  busy=id;sendBtn.disabled=true;setBusy(id,true);
+  try{
+    if(id==="ahka"){await ahkaFlow(text,pend)}
+    else{
+      const r=await ask(id,"",hist[id]);
+      pend.pending=false;pend.text=r;
+    }
+  }catch(err){
+    pend.pending=false;pend.error=true;pend.text=errText(err);
+  }
+  busy=null;sendBtn.disabled=false;setBusy(id,false);
+  if(cur===id)render();
+}
+function errText(err){
+  if(err&&err.code==="not_granted") return "Hindi pinayagan ang chat. Pindutin ulit ang Send at payagan para makausap ang team.";
+  if(err&&err.code==="rate_limited") return "Medyo marami na ang mensahe. Maghintay sandali bago ulit mag-send.";
+  const detail=err&&typeof err.message==="string"?err.message.trim():"";
+  return "May problema sa AI connection"+(detail?": "+detail.slice(0,260):". Subukan ulit.");
+}
+const TEAM="Ahka (CEO: plano at utos), Chariot (Researcher), Zam (Prompt Creator, gumagawa at nagche-check ng prompt), Teemo (Caption at Hashtag), Abi (Editor), Cally (Revision: nagre-revise ng maling gawa o prompt), Zareb (Analyst: stats at mga nakakonektang account gaya ng TikTok), Star (Customer Service)";
+const RULE=a=>"\n\nPANUNTUNAN: Ang trabaho mo lang bilang "+a.role+" ang sinasagot mo. Kapag ang hiling ay labas sa trabahong iyon (ibang paksa, kwentuhan, o trabaho ng ibang miyembro), huwag itong gawin: sa isang maikling pangungusap, sabihing hindi mo iyon trabaho at ituro kung sino sa team ang tama ("+TEAM+"), tapos itanong kung ano ang kailangan sa trabaho mo. Puwede ang simpleng bati. Manatili sa karakter mo bilang "+a.name+" at sa Taglish. Huwag magkunwaring may kakayahang wala ka (halimbawa live na internet o pag-click sa ibang website). Sagutin lang bilang "+a.name+", walang prefix na pangalan. Huwag gumamit ng markdown headers.";
+const DELEGATE="\n\nPAG-UUTOS: Kung ang user ay nag-uutos ng gawain (gumawa, ipagawa, i-research, ihanda, atbp.), simulan ang sagot sa isang linya na ganito: UTOS: <malinaw na buod ng gawain at goal para sa team, isang talata, kasama ang lahat ng detalyeng binigay ng user>. Sa susunod na linya, isang maikling pangungusap sa user na ipinasa mo na ang gawain sa team (Chariot, Zam, Teemo at Abi). Kung hindi utos (tanong lang o plano), sumagot nang normal at huwag gumamit ng UTOS.";
+/* ===== vidIQ at Windsor.ai (read-only) ===== */
+let mcpNS=null;
+try{claude.use("mcp").then(m=>{mcpNS=m}).catch(()=>{})}catch(e){}
+function clip(p){let t=typeof p==="string"?p:JSON.stringify(p);return (t||"").slice(0,3500)}
+function mkTools(who){
+  if(!mcpNS)return undefined;
+  let kw=0,st=0;
+  const all=[
+    {name:"keyword_research",
+     description:"YouTube keyword research from vidIQ: search volume and competition for a phrase, plus related keywords. Costs 5 of the user's limited credits per call, so use it at most once per answer and only when search demand matters for hashtags or video topics.",
+     inputSchema:{type:"object",properties:{keyword:{type:"string",description:"Seed keyword or phrase"}},required:["keyword"]},
+     async execute(i){
+       if(kw++>=1)throw new Error("limit: one keyword research per answer");
+       const k=String((i&&i.keyword)||"").trim().slice(0,150);
+       if(!k)throw new Error("keyword is required");
+       const r=await mcpNS.callTool("vidIQ","vidiq_keyword_research",{keyword:k,mode:"research",limit:8});
+       return clip(r.payload!==undefined?r.payload:r.content);
+     }},
+    {name:"tiktok_stats",
+     description:"Current stats of the user's connected TikTok account from Windsor.ai: account name, total followers, total likes, total video views, number of videos. Read-only. Use at most once per answer, only when the user asks about their own TikTok account.",
+     inputSchema:{type:"object",properties:{}},
+     async execute(){
+       if(st++>=1)throw new Error("limit: one channel stats per answer");
+       const r=await mcpNS.callTool("Windsor.ai for Social Media","get_data",{connector:"tiktok_organic",fields:["account_name","total_followers_count","total_likes","video_views","videos_count"]});
+       return clip(r.payload!==undefined?r.payload:r.content);
+     }}
+  ];
+  return all.filter(t=>who==="zareb"?t.name==="tiktok_stats":t.name==="keyword_research");
+}
+function crOpen(){
+  crFresh();
+  let d=document.getElementById("crDlg");
+  if(!d){
+    d=document.createElement("dialog");d.id="crDlg";
+    d.style.cssText="width:min(300px,88vw);border:4px solid #d99a3d;border-radius:14px;padding:16px;background:#fffdf5;color:#14286a;font:15px/1.4 Nunito,sans-serif";
+    const f="display:block;width:100%;box-sizing:border-box;margin:4px 0 10px;padding:8px;font:inherit;border:1px solid #9aa7c7;border-radius:8px;background:#fff;color:#14286a";
+    const b="padding:8px 12px;font:inherit;border:1px solid #14286a;border-radius:8px;cursor:pointer;";
+    d.innerHTML='<b id="crInfo"></b><p style="margin:6px 0 12px;font-size:13px">Bilang lang ito ng opisina, hindi opisyal na usage ng Claude. Nagre-reset bawat araw.</p>'+
+      '<label>Porsyentong nakikita mo ngayon<input id="crPct" type="number" min="0" max="100" style="'+f+'"></label>'+
+      '<label>Ilang generate ang katumbas ng 100%<input id="crMax" type="number" min="1" max="1000" style="'+f+'"></label>'+
+      '<button type="button" id="crOk" style="'+b+'background:#14286a;color:#fff">I-save</button> '+
+      '<button type="button" id="crNo" style="'+b+'background:#fff;color:#14286a">Isara</button>';
+    document.body.appendChild(d);
+    d.querySelector("#crNo").onclick=()=>d.close();
+    d.querySelector("#crOk").onclick=()=>{
+      const p=parseFloat(d.querySelector("#crPct").value),m=parseInt(d.querySelector("#crMax").value,10);
+      if(p>=0&&p!==+d.dataset.p)CR.pct=Math.min(100,p);
+      if(m>=1)CR.max=Math.min(1000,m);
+      crSave();d.close();
+    };
+  }
+  d.dataset.p=crShow();
+  d.querySelector("#crInfo").textContent="Nagamit: "+crShow()+"% ("+CR.n+" generate ngayong araw)";
+  d.querySelector("#crPct").value=crShow();d.querySelector("#crMax").value=CR.max;
+  d.showModal();
+}
+async function ask(id,extra,history){
+  const a=AGENTS[id];
+  const convo=history?history.filter(m=>!m.pending&&!m.error&&!m.status).map(m=>(m.role==="me"?"User: ":AGENTS[m.who||id].name+": ")+m.text).join("\n\n"):"";
+  const prompt=a.persona+RULE(a)+(id==="ahka"&&history?DELEGATE:"")+(history?moodNote(id):"")+(convo?"\n\nNarito ang usapan hanggang ngayon:\n\n"+convo+"\n\nIsulat ang susunod na sagot ni "+a.name+".":"")+extra;
+  const response=await fetch(AHKADEMIKS_AI_URL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({employee:id,message:prompt})
+  });
+  let data;
+  try{data=await response.json()}catch(e){throw new Error("Hindi mabasa ang sagot ng AI server.")}
+  if(!response.ok||!data.success){
+    const msg=data.details||data.error||("HTTP "+response.status);
+    throw new Error(msg);
+  }
+  crAdd();
+  return (data.answer||"").trim()||"Pasensya na, walang lumabas. Subukan ulit.";
+}
+function addTo(id,m){hist[id].push(m);if(cur===id)render();return m}
+function waitDesk(id,ms){
+  return new Promise(res=>{const t0=performance.now(),iv=setInterval(()=>{const w=W[id];
+    if((w.arrived&&w.seated&&!w.moving&&w.act==="work")||performance.now()-t0>(ms||9000)){clearInterval(iv);res()}},150)});
+}
+async function step(id,label,fn){
+  const st=addTo("ahka",{status:true,text:label});
+  tvMsg=label;
+  setBusy(id,true);
+  try{const r=await Promise.all([fn(),waitDesk(id)]);return r[0]}
+  finally{setBusy(id,false);W[id].task=false;tvStep++;st.text=st.text.replace("...","")+" ✓"; if(cur==="ahka")render()}
+}
+async function ahkaFlow(text,pend){
+  const reply=await ask("ahka","",hist.ahka);
+  const m=reply.match(/UTOS:\s*([\s\S]*?)(?:\n|$)/i);
+  const say=reply.replace(/UTOS:[^\n]*\n?/i,"").trim();
+  pend.pending=false;pend.text=say||"Sige, ipapasa ko sa team.";
+  if(!m){return}
+  const brief=m[1].trim();
+  render();
+  const U="\n\nUTOS NI AHKA: "+brief;
+  const team=["chariot","zam","teemo","abi"];
+  // bawat agent: sa sarili niyang chat lang lalabas ang assigned na gawa niya
+  const post=(id,t)=>{hist[id].push({role:"ai",text:t});if(cur===id)render()};
+  team.forEach(id=>hist[id].push({status:true,text:"Utos ni Ahka: "+brief.slice(0,140)+(brief.length>140?"...":"")}));
+  tvStep=0;tvMsg="Tumatakbo na ang team sa mga computer...";
+  team.forEach(id=>{W[id].task=true});
+  try{
+    const rs=await step("chariot","Si Chariot ay nagre-research...",()=>ask("chariot",U+"\n\nMagbigay ng research notes: audience, anggulo, trend at mga keyword. Hanggang 5 maikling bullet, walang code block."));
+    post("chariot",rs);
+    const pr=await step("zam","Si Zam ay gumagawa at nagche-check ng prompt...",()=>ask("zam",U+"\n\nRESEARCH NI CHARIOT:\n"+rs+"\n\nGumawa ng isang final na prompt para sa gawaing ito. Suriin at pagandahin muna ito bago ibigay (linaw, kulang na detalye, kontradiksyon). Isang final na prompt lang sa code block, at isang maikling puna sa labas ng code block."));
+    post("zam",pr);
+    const cb=pr.match(/```[a-zA-Z]*\n?([\s\S]*?)```/),prompt=(cb?cb[1]:pr).trim();
+    const tm=await step("teemo","Si Teemo ay sumusulat ng caption at hashtag...",()=>ask("teemo",U+"\n\nFINAL NA PROMPT NI ZAM:\n"+prompt+"\n\nIsulat ang caption at hashtags. Eksaktong format, walang ibang salita:\nCAPTION:\n<caption na handang i-post>\nHASHTAGS:\n<8 hanggang 15 hashtag sa isang linya, may #>"));
+    post("teemo",tm);
+    const ed=await step("abi","Si Abi ay nag-e-edit...",()=>ask("abi",U+"\n\nPROMPT:\n"+prompt+"\n\nCAPTION AT HASHTAGS NI TEEMO:\n"+tm+"\n\nLinisin at ayusin ang tatlo: gawing natural at fluent ang tunog (madaling basahin nang malakas, walang mahirap bigkasing salita, CamelCase sa hashtag na maraming salita). Alisin o palitan ng original at pangkalahatang paglalarawan ang anumang copyrighted (lyrics, linya ng pelikula o libro, copyrighted na karakter, logo, brand name na hindi galing sa user) at ang anumang mura o bastos na salita. Eksaktong format, walang ibang salita at walang code block:\nPROMPT:\n<prompt>\nCAPTION:\n<caption>\nHASHTAGS:\n<mga hashtag sa isang linya>"));
+    post("abi",ed);
+    const fin=parseDeliv(ed,ed,true)||parseDeliv(prompt,tm);
+    let cens=false;
+    if(fin){["prompt","caption","hashtags"].forEach(k=>{const c=fin[k].replace(BAD,"***");if(c!==fin[k]){cens=true;fin[k]=c}});fin.brief=brief;addDeliv(fin)}
+    const msg=fin?"Tapos na ang gawa. Nasa malaking TV sa gitna ng opisina na ang final result."+(cens?" May salitang hindi angkop na tinakpan ng ***, paki-check.":""):"May sumablay sa pag-ayos ng output. Ito ang huling sagot ni Abi:\n\n"+ed;
+    addTo("ahka",{role:"ai",text:msg,noActs:true,openBoard:!!fin});
+  }catch(err){
+    addTo("ahka",{role:"ai",error:true,text:errText(err)});
+  }finally{
+    team.forEach(id=>{W[id].task=false});tvMsg="";tvStep=0;
+  }
+}
+
+/* ===== Malaking screen: mga tapos na gawa ===== */
+let deliv=[],unseen=false;
+try{deliv=JSON.parse(localStorage.getItem("ahka_deliv")||"[]")||[]}catch(e){deliv=[]}
+function strip(t){return (t||"").replace(/```[a-zA-Z]*\n?/g,"").trim()}
+const BAD=/\b(fuck\w*|shit\w*|bitch\w*|asshole|bullshit|puta\w*|pota|tangina\w*|tang ina|gago|gaga|bobo|ulol|tarantado|leche|pakyu|pakshet)\b/gi;
+function fixTags(t){const seen=new Map();(String(t||"").match(/#?[\p{L}\p{N}_]+/gu)||[]).forEach(w=>{const h=w[0]==="#"?w:"#"+w,k=h.toLowerCase();if(!seen.has(k))seen.set(k,h)});return [...seen.values()].slice(0,15).join(" ")}
+function parseDeliv(pText,zText,single){
+  try{
+    const nz=t=>String(t||"").replace(/\*\*|__/g,"").replace(/^[ \t]*#{1,3}[ \t]*(PROMPT|CAPTION|HASHTAGS)/gmi,"$1");pText=nz(pText);zText=nz(zText);
+    if(single){
+      const m=pText.match(/PROMPT:\s*([\s\S]*?)\s*CAPTION:\s*([\s\S]*?)\s*HASHTAGS:\s*([\s\S]*)$/i);
+      if(!m)return null;
+      return {prompt:strip(m[1]),caption:strip(m[2]),hashtags:fixTags(strip(m[3]))};
+    }
+    const z=zText.match(/CAPTION:\s*([\s\S]*?)\s*HASHTAGS:\s*([\s\S]*)$/i);
+    if(!z)return null;
+    return {prompt:strip(pText),caption:strip(z[1]),hashtags:fixTags(strip(z[2]))};
+  }catch(e){return null}
+}
+function saveDeliv(){try{localStorage.setItem("ahka_deliv",JSON.stringify(deliv.slice(0,20)))}catch(e){}}
+function addDeliv(d){d.time=Date.now();deliv.unshift(d);deliv=deliv.slice(0,20);unseen=true;saveDeliv();if(!boardEl.hidden)renderBoard()}
+const boardEl=document.getElementById("board"),boardBody=document.getElementById("boardBody");
+function block(label,text,cls){
+  const w=document.createElement("div");w.className="bk "+cls;
+  const h=document.createElement("div");h.className="bkh";const l=document.createElement("b");l.textContent=label;
+  const b=document.createElement("button");b.type="button";b.className="btn";b.textContent="Copy";b.onclick=()=>copy(text,b);
+  h.append(l,b);const p=document.createElement("div");p.className="bkt";p.textContent=text;w.append(h,p);return w;
+}
+function renderBoard(){
+  boardBody.textContent="";
+  if(!deliv.length){const e=document.createElement("p");e.className="empty";e.textContent="Wala pang tapos na gawa. Mag-utos kay Ahka at lalabas dito ang caption, prompt at hashtag.";boardBody.appendChild(e);return}
+  deliv.forEach((d,i)=>{
+    const c=document.createElement("article");c.className="dv";
+    const t=document.createElement("div");t.className="dvt";
+    t.textContent=(d.brief?d.brief.slice(0,90)+(d.brief.length>90?"...":""):"Tapos na gawa");
+    const tm=document.createElement("span");tm.textContent=new Date(d.time).toLocaleTimeString("fil-PH",{hour:"numeric",minute:"2-digit"});t.appendChild(tm);
+    c.append(t,block("Caption",d.caption,"c1"),block("Prompt",d.prompt,"c2"),block("Hashtags",d.hashtags,"c3"));
+    const all=document.createElement("button");all.type="button";all.className="btn";all.textContent="Copy lahat";
+    all.onclick=()=>copy("CAPTION:\n"+d.caption+"\n\nPROMPT:\n"+d.prompt+"\n\nHASHTAGS:\n"+d.hashtags,all);c.appendChild(all);
+    const rv=document.createElement("button");rv.type="button";rv.className="btn";rv.textContent="Ipa-revise kay Cally";
+    rv.onclick=()=>{boardEl.hidden=true;open("cally");input.value="Paki-revise ang gawang ito. Ang mali:\n\n\n---\nCAPTION:\n"+d.caption+"\n\nPROMPT:\n"+d.prompt+"\n\nHASHTAGS:\n"+d.hashtags;input.focus();autosize()};c.appendChild(rv);
+    boardBody.appendChild(c);
+  });
+}
+function openBoard(){unseen=false;renderBoard();boardEl.hidden=false;document.getElementById("boardClose").focus()}
+document.getElementById("boardClose").onclick=()=>{boardEl.hidden=true};
+document.getElementById("boardClear").onclick=()=>{deliv=[];saveDeliv();renderBoard()};
+boardEl.addEventListener("click",e=>{if(e.target===boardEl)boardEl.hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!boardEl.hidden)boardEl.hidden=true});
+
+/* ===== Pipeline: daloy ng trabaho ===== */
+const pipeEl=document.getElementById("pipe"),pipeBody=document.getElementById("pipeBody");
+const FLOW=[
+  {id:"ahka",d:"Kinukuha ang goal ng user, hinahati sa hakbang at nag-uutos sa team.",in:"Mensahe ng user",out:"UTOS para sa buong team"},
+  {id:"chariot",d:"Nagre-research ng audience, anggulo, trend at keyword.",in:"UTOS ni Ahka",out:"Research notes"},
+  {id:"zam",d:"Gumagawa at nagche-check ng final prompt: linaw, kulang na detalye, kontradiksyon.",in:"UTOS + research ni Chariot",out:"Final prompt (naka-check na)"},
+  {id:"teemo",d:"Sumusulat ng caption at 8 hanggang 15 hashtag.",in:"Final prompt ni Zam",out:"Caption + hashtags"},
+  {id:"abi",d:"Nilililinis at pinagtutugma ang prompt, caption at hashtag.",in:"Prompt ni Zam + caption/hashtag ni Teemo",out:"Edited na prompt, caption at hashtag"}
+];
+function flowState(i){
+  if(!tvMsg)return "";
+  if(i===0)return "done";
+  const k=i-1;return k<tvStep?"done":(k===tvStep?"work":"");
+}
+function renderPipe(){
+  pipeBody.textContent="";
+  const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+  pipeBody.appendChild(mk("p","pnote","Ganito dumadaloy ang gawa kapag nag-utos ka kay Ahka. Pindutin ang bilog para kausapin ang miyembro."));
+  const row=o=>{
+    const r=mk("div","pr"+(o.st?" "+o.st:""));r.style.setProperty("--c",o.color);
+    const col=mk("div","pcol");
+    const c=mk("button","cir",o.sym);c.type="button";c.setAttribute("aria-label","Buksan: "+o.name);c.onclick=o.go;
+    if(o.st==="done")c.appendChild(mk("span","bdg","✓"));
+    col.appendChild(c);if(o.line)col.appendChild(mk("div","ln"));
+    const tx=mk("div","ptx");tx.onclick=o.go;
+    const h=mk("div","ph");h.append(mk("span","pn2",o.name),mk("span","rl",o.role));if(o.stt)h.appendChild(mk("span","stt",o.stt));
+    tx.append(h,mk("div","d",o.d));
+    if(o.inn){const io=mk("div","io");io.append(mk("b","","Tinatanggap: "),document.createTextNode(o.inn),document.createElement("br"),mk("b","","Ibinibigay: "),document.createTextNode(o.out));tx.appendChild(io)}
+    if(o.hand)tx.appendChild(mk("div","hand","↓ ipapasa: "+o.hand));
+    r.append(col,tx);pipeBody.appendChild(r);
+  };
+  FLOW.forEach((s,i)=>{
+    const a=AGENTS[s.id],st=flowState(i);
+    row({color:HEX[s.id],sym:a.name[0],name:a.name,role:a.role,d:s.d,inn:s.in,out:s.out,st,line:true,hand:s.out,
+      stt:st==="done"?"Tapos ✓":st==="work"?"Gumagawa...":(tvMsg?"Naghihintay":"Handa"),go:()=>{pipeEl.hidden=true;open(s.id)}});
+  });
+  row({color:"#4fd0ff",sym:"★",name:"Malaking TV",role:"Tapos na gawa",d:"Lumalabas dito ang caption, prompt at hashtag. Pindutin para buksan ang buong listahan.",st:"",line:false,go:()=>{pipeEl.hidden=true;openBoard()}});
+  pipeBody.appendChild(mk("div","pdiv","HIWALAY NA TRABAHO"));
+  const cl=AGENTS.cally;
+  row({color:HEX.cally,sym:"C",name:cl.name,role:cl.role,d:"Hiwalay sa chain. Ire-revise ang maling gawa o prompt ayon sa puna mo. May button na \"Ipa-revise kay Cally\" sa chat at sa malaking TV.",inn:"Maling gawa + puna mo",out:"Bagong bersyon",st:"",line:true,go:()=>{pipeEl.hidden=true;open("cally")}});
+  const z=AGENTS.zareb;
+  row({color:HEX.zareb,sym:"Z",name:z.name,role:z.role,d:"Hiwalay sa chain. Sinusuri ang mga nakakonektang account gaya ng TikTok at nagbibigay ng stats.",inn:"Tanong tungkol sa stats o koneksyon",out:"Buod ng stats",st:"",line:true,go:()=>{pipeEl.hidden=true;open("zareb")}});
+  const s=AGENTS.star;
+  row({color:HEX.star,sym:"S",name:s.name,role:s.role,d:"Hindi bahagi ng chain. Sumasagot sa customer at gumagawa ng handang-ipadalang reply.",inn:"Tanong o reklamo ng customer",out:"Reply sa code block",st:"",line:false,go:()=>{pipeEl.hidden=true;open("star")}});
+}
+function openPipe(){renderPipe();pipeEl.hidden=false;document.getElementById("pipeClose").focus()}
+document.getElementById("pipeClose").onclick=()=>{pipeEl.hidden=true};
+pipeEl.addEventListener("click",e=>{if(e.target===pipeEl)pipeEl.hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pipeEl.hidden)pipeEl.hidden=true});
+setInterval(()=>{if(!pipeEl.hidden){const y=pipeBody.scrollTop;renderPipe();pipeBody.scrollTop=y}},1000);
+
+/* ===== Editor ng itsura ===== */
+const edEl=document.getElementById("editor"),edPrev=document.getElementById("edPrev"),edCtx=edPrev.getContext("2d");
+let edId=null;
+function edFill(){const s=spec(edId);["skin","hair","shirt","pants"].forEach(k=>{document.getElementById("ed-"+k).value=s[k]});document.getElementById("ed-style").value=s.style}
+function openEditor(id){edId=id;document.getElementById("edTitle").textContent="ITSURA NI "+AGENTS[id].name.toUpperCase();edFill();edEl.hidden=false}
+document.getElementById("edOpen").onclick=()=>{if(cur)openEditor(cur)};
+document.getElementById("edClose").onclick=()=>{edEl.hidden=true;edId=null;paintAva()};
+edEl.addEventListener("click",e=>{if(e.target===edEl){edEl.hidden=true;edId=null;paintAva()}});
+["skin","hair","shirt","pants"].forEach(k=>document.getElementById("ed-"+k).addEventListener("input",e=>{CH[edId]=Object.assign(CH[edId]||{},{[k]:e.target.value});saveChars()}));
+document.getElementById("ed-style").addEventListener("change",e=>{CH[edId]=Object.assign(CH[edId]||{},{style:e.target.value});saveChars()});
+document.getElementById("edReset").onclick=()=>{delete CH[edId];delete FACEIMG[edId];saveChars();edFill()};
+document.getElementById("edNoFace").onclick=()=>{if(CH[edId]){CH[edId].face=null;saveChars()}delete FACEIMG[edId]};
+document.getElementById("ed-face").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];if(!f||!edId)return;
+  const id=edId,fr0=new FileReader();
+  fr0.onload=()=>{const im=new Image();im.onload=()=>{
+    const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");
+    const s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,128,128);
+    CH[id]=Object.assign(CH[id]||{},{face:c.toDataURL("image/jpeg",.85)});saveChars();loadFace(id);e.target.value=""};
+    im.src=fr0.result};
+  fr0.readAsDataURL(f);
+});
+function edRender(now){
+  requestAnimationFrame(edRender);
+  if(edEl.hidden||!edId)return;
+  const keep=ctx;ctx=edCtx;
+  try{
+    ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#ffe3ee";ctx.fillRect(0,0,200,240);
+    ctx.setTransform(58,0,0,58,100,215);shadow(0,0,.8,.22);
+    drawChibi(edId,{dir:["d","d","r","u","l"][(now/1400|0)%5],t:now});
+  }finally{ctx=keep}
+}
+requestAnimationFrame(edRender);
+</script>
+
+</body></html>
